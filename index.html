@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5faff">
+  <meta name="description" content="ENKI AI 帮助外贸企业、工厂和跨境团队建立业务知识图谱、配置 AI 岗位助手，并提供岗位培训与 12 个月陪跑。">
+  <title>ENKI AI · 企业知识图谱与 AI 岗位助手</title>
+  <link rel="icon" type="image/png" href="./assets/brand.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./network.css">
+  <link rel="stylesheet" href="./pricing.css">
+  <script src="./water.js" defer></script>
+  <script src="./network-data.js" defer></script>
+  <script src="./network.js" defer></script>
+  <script src="./pricing.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body id="top">
+<header class="header">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="ENKI AI 首页"><img src="./assets/brand.png" width="46" height="38" alt=""><b>ENKI AI</b></a>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#knowledge">知识图谱</a><a href="#scenes">岗位助手</a><a href="#delivery">交付流程</a><a href="#team">团队背景</a><a href="#pricing">服务价格</a><a href="#faq">常见问题</a>
+    </nav>
+    <a class="nav-download" href="./ENKI-AI.pptx" download="ENKI_AI_销售与陪跑服务方案.pptx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v-1h14v12H5zM8 7h8M8 11h5M12 15v4M8 21l4-2 4 2"/></svg>下载方案</a>
+    <button class="menu-toggle" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="promise">
+    <div class="hero-stage">
+      <canvas id="liquid" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <h1 id="promise">让 AI 读懂<span>你的业务</span></h1>
+        <p>从一封询盘到一笔订单，<br class="mobile-break">ENKI AI 把企业知识接入团队的日常工作。</p>
+        <div class="hero-buttons">
+          <a class="cta primary" href="#knowledge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="10" r="2.7"/><circle cx="17.5" cy="5" r="2.7"/><circle cx="15" cy="18.5" r="2.7"/><path d="M7.6 9 15 6M7 11.8l6 5M17 7.9l-1.5 7.7"/></svg>体验知识图谱</a>
+          <a class="cta soft" href="#pricing">查看服务方案</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <a class="scroll-hint" href="#knowledge"><i></i>向下探索</a>
+        <button class="motion-toggle" aria-label="暂停水流动画" title="暂停水流动画" type="button"><i></i><i></i></button>
+      </div>
+    </div>
+  </section>
+  <section id="knowledge" class="graph-section">
+    <div class="section-heading entrance">
+      <h2>一张图，看清业务关系</h2>
+      <p>选一笔订单，沿着询盘找到客户，再追溯产品型号和材质。</p>
+    </div>
+    <div class="graph-home" id="graph-home">
+      <div class="atlas" aria-label="交互式业务知识图谱">
+        <div class="trace-top">
+          <div class="node-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5"/></svg>
+            <input id="node-query" aria-label="搜索图谱节点" placeholder="搜索客户、订单、型号…" autocomplete="off" type="search" spellcheck="false" aria-controls="search-list" aria-expanded="false" role="combobox" aria-autocomplete="list">
+            <div id="search-list" role="listbox" hidden></div>
+          </div>
+          <span class="node-count"></span>
+          <button class="icon-control expand" title="全屏查看" aria-label="全屏查看"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+        <div class="trace-layout">
+          <div class="network">
+            <canvas aria-hidden="true" id="edge-lines"></canvas>
+            <div id="map-nodes" role="group" aria-label="业务节点"></div>
+            <div class="map-zoom"><button aria-label="放大图谱" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button aria-label="缩小图谱" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button aria-label="重置图谱" title="重置图谱"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button></div>
+            <div class="map-tip">拖动节点调整位置，点击查看关联</div>
+          </div>
+          <aside class="readout" aria-label="业务查询结果">
+            <div class="trace-options" role="group" aria-label="选择业务问题"></div>
+            <div class="trace-answer" aria-live="polite"></div>
+          </aside>
+        </div>
+        <div class="map-legend" role="group" aria-label="按类别查看"></div>
+      </div>
+    </div>
+    <dialog class="atlas-dialog" aria-label="全屏知识图谱"></dialog>
+  </section>
+  <section class="scene-section" id="scenes">
+    <div class="wrap">
+      <div class="section-heading entrance">
+        <h2>为每个岗位，配好 AI 助手</h2>
+        <p>AI 负责整理和核对资料。价格、交期和对外承诺，由业务负责人确认。</p>
+      </div>
+      <div class="scene-tabs" role="tablist" aria-label="选择岗位任务"></div>
+      <div class="task-view" role="tabpanel" id="task-view">
+        <div class="task-material">
+          <div class="paper-tag"></div>
+          <h3 id="task-title"></h3><p class="source-body"></p>
+          <div class="source-list"></div>
+        </div>
+        <div class="task-result">
+          <div class="assistant-name"><img src="./assets/brand.png" width="35" alt="">ENKI AI</div>
+          <div class="task-output"></div>
+          <div class="task-confirm"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="implementation" id="delivery">
+    <div class="wrap how">
+      <div class="how-intro entrance">
+        <h2>从配置到交接，<br>陪团队独立上手</h2>
+        <p>我们与企业负责人一起梳理流程，选择业务样本，直到员工能够独立完成工作。年度服务还包含持续培训和复盘。</p>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <ol class="steps">
+        <li><h3>确定第一个任务</h3><p>从一张报价单、一封询盘或一套产品资料开始，确认谁使用、谁审核，以及什么样的结果可以通过验收。</p></li>
+        <li><h3>梳理资料和规则</h3><p>把产品规格、客户约定和历史订单连在一起，列出适用条件、缺失信息和需要人工复核的内容。</p></li>
+        <li><h3>配置岗位助手</h3><p>根据团队的操作步骤配置检索、提示词和输出格式。需要连接 CRM 或 ERP 时，在授权范围内核对数据读写和返回状态。</p></li>
+        <li><h3>用真实任务验收</h3><p>实施顾问先做示范，员工再独立完成一次。双方对照样本核验结果，把流程、规则、操作手册和验收记录交给团队。</p></li>
+        <li><h3>持续陪跑 12 个月</h3><p>年度客户拥有专属服务群，工作日由专人答疑。我们按套餐安排培训和共创，复盘响应时间与返工情况，随业务变化调整流程。</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="team" class="team">
+    <div class="wrap">
+      <div class="team-intro entrance">
+        <div><h2>ENKI AI 团队</h2><p>团队成员拥有 AI 领域的硕博研究背景和产业经验，负责业务流程梳理、工具配置与岗位培训。</p></div>
+        <div class="amount"><strong>3,000<sup>+</sup></strong><span>万元</span><p>团队成员参与交付的项目总金额</p></div>
+      </div>
+      <div class="partners"></div>
+    </div>
+  </section>
+  <section id="pricing" class="pricing"></section>
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2 class="entrance">常见问题</h2>
+      <div class="questions">
+          <details><summary>员工没用过 AI，怎么上手？</summary><p>我们用员工平时处理的询盘、产品表或订单示范，再带着员工动手练习。指定员工能独立完成一次真实任务，才算通过上手验收。</p></details>
+          <details><summary>如何确认交付效果？</summary><p>启动时一起约定样本和验收标准，交付时逐项核对输出结果、业务条件和异常处理。发现问题就记录、调整，再用样本复测。企业会拿到流程、操作手册和验证记录。</p></details>
+          <details><summary>企业资料和客户数据由谁管理？</summary><p>企业掌握资料和系统权限。ENKI 在授权范围内使用相关资料，涉及最终报价、交期承诺或关键系统操作时，由业务负责人确认。</p></details>
+          <details><summary>和直接买工具、上通用课程有什么区别？</summary><p>购买工具或课程后，团队通常还要自己设计工作流程。ENKI 根据企业的产品资料和交易规则配置工具，与员工一起验证流程，交付操作说明。年度方案还包含培训、答疑和阶段复盘。</p></details>
+          <details><summary>使用中遇到问题怎么办？</summary><p>年度客户可以把问题发到专属服务群。工作日由专人跟进，和岗位负责人一起定位原因，调整规则或流程。需要增加场景或系统接口时，先确认范围和费用。</p></details>
+        </div>
+    </div>
+  </section>
+</main>
+<footer>
+ <canvas id="foot-water" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="closing entrance"><h2>从一封询盘开始</h2><p>带上你正在处理的任务，看看 AI 能替团队完成哪一步。</p>
+   <a href="./ENKI-AI.pptx" class="cta primary" download="ENKI_AI_销售与陪跑服务方案.pptx">下载完整方案</a>
+  </div>
+  <div class="end-line"><a class="logo" href="#top"><img src="./assets/brand.png" width="37" height="31" alt=""><b>ENKI AI</b></a><span>© ENKI AI</span><a href="#top">回到顶部</a></div>
+ </div>
+</footer>
+</body>
+</html>

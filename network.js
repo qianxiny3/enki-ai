@@ -1,0 +1,351 @@
+(() => {
+  const {nodes,edges,routes}=window.ENKI_DATA;
+  const select=s=>document.querySelector(s);
+  const atlas=select('.atlas'), net=select('.network'), area=select('#map-nodes'), canvas=select('#edge-lines');
+  const ctx=canvas.getContext('2d');
+  const search=select('#node-query'), results=select('#search-list'), answer=select('.trace-answer'), choices=select('.trace-options'), legend=select('.map-legend');
+  const dialog=select('.atlas-dialog'), home=select('#graph-home'), expand=select('.expand');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const palette={
+    '国家':['#279cf9','#2172d5','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'],
+    '客户':['#616dff','#4142e1','<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/>'],
+    '询盘':['#06bccf','#0288af','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'],
+    '订单':['#2a74ff','#093cd9','<path d="M7 3h10l3 3v14H4V3zM8 9h8M8 13h8M8 17h4"/>'],
+    '产品':['#29b4fe','#1057ec','<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>'],
+    '型号':['#946cff','#5943d7','<path d="M3 4h9l10 9-9 9-10-10z"/><circle cx="8" cy="9" r="1.5"/>'],
+    '材质':['#10b6a8','#02868b','<path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>']
+  };
+  const byId=new Map(nodes.map(n=>[n.id,n]));
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const btn=(label,action)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;
+  };
+  const icon=body=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>';
+  let route=0,focus=null,category='',ids=[],major=new Set(),activeLinks=[],over=null,drag=null;
+  let w=0,h=0,dpr=1,zoom=1,panX=0,panY=0,phase=0,raf=0,last=0,visible=false,needs=0;
+  let pointer=null,mouseX=0,mouseY=0,energy=0,sel=-1,matches=[],moved=false,skipClick=0;
+  const pins=new Map();
+  const mapButtons=Array.from(document.querySelectorAll('.map-zoom button'));
+  select('.node-count').textContent=nodes.length+' 个节点 · '+edges.length+' 条关系';
+  routes.forEach((item,i)=>choices.append(btn(item.title,()=>showRoute(i))));
+  Object.keys(palette).forEach(type=>{
+    const b=btn(type,()=>category===type?showRoute(route):showCategory(type));
+    b.style.setProperty('--hue',palette[type][0]);b.prepend(document.createElement('i'));legend.append(b);
+  });
+  function neighborhood(n){
+    return edges.filter(e=>e.from===n.id||e.to===n.id)
+      .map(e=>({other:byId.get(e.from===n.id?e.to:e.from),out:e.from===n.id,rel:e.rel}));
+  }
+  for(const [i,n] of nodes.entries()){
+    const b=btn('',e=>{if(performance.now()>skipClick||!e.detail)showNode(n.id)});
+    n.index=i;n.neighbors=neighborhood(n);n.b=b;n.x=0;n.y=0;
+    const [c,d,pic]=palette[n.type];
+    b.className='g-node';b.dataset.id=n.id;b.setAttribute('aria-label',n.type+' '+n.label);
+    b.style.setProperty('--hue',c);b.style.setProperty('--shade',d);b.style.setProperty('--halo',c+'50');
+    b.style.setProperty('--size',(9+Math.min(10,n.neighbors.length*1.5))+'px');
+    b.innerHTML='<span class="bead">'+icon(pic)+'</span><span class="g-label">'+n.label+'</span>';
+    b.onpointerenter=e=>{if(!drag&&e.pointerType!=='touch')mark(n)};
+    b.onpointerleave=()=>{if(!drag&&over===n)mark(null)};
+    b.onfocus=()=>{if(b.matches(':focus-visible'))mark(n)};
+    b.onblur=()=>{if(over===n)mark(null)};
+    b.onkeydown=e=>{
+      if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+      e.preventDefault();
+      const list=ids.map(id=>byId.get(id));
+      const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;
+      const next=(list.indexOf(n)+delta+list.length)%list.length;
+      list[next].b.focus({preventScroll:true});
+    };
+    area.append(b);
+  }
+  for(const e of edges){e.a=byId.get(e.from);e.b=byId.get(e.to)}
+  function mark(n){
+    over=n;
+    for(const item of nodes){
+      item.b.classList.toggle('peek',item===n);
+      item.b.classList.toggle('closeby',!!n&&n.neighbors.some(link=>link.other===item)&&!major.has(item.id));
+    }
+    request();
+  }
+  function list(items){
+    const row=document.createElement('div');row.className='path-list';
+    for(const n of items){
+      const b=btn(n.label,()=>showNode(n.id));b.prepend(document.createElement('i'));
+      b.style.setProperty('--hue',palette[n.type][0]);b.title=n.type+' · '+n.label;row.append(b);
+    }
+    answer.append(row);
+  }
+  function change(){
+    major=new Set(ids);
+    const seq=ids.map(id=>byId.get(id));
+    activeLinks=edges.filter(e=>focus?(e.from===focus||e.to===focus):
+      !category&&major.has(e.from)&&ids.indexOf(e.to)===ids.indexOf(e.from)+1);
+    [...choices.children].forEach((b,i)=>b.setAttribute('aria-pressed',!focus&&!category&&i===route));
+    [...legend.children].forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(palette)[i]===category));
+    for(const n of nodes){
+      n.major=major.has(n.id);n.rank=seq.indexOf(n);
+      n.b.classList.toggle('major',n.major);n.b.classList.toggle('focus',n.id===focus);
+      n.b.tabIndex=n.major?0:-1;
+      n.b.setAttribute('aria-pressed',n.id===focus);
+    }
+    mark(null);pins.clear();zoom=1;panX=panY=0;phase=0;
+    select('.readout').scrollTop=0;
+    if(!reduce.matches)answer.animate([{opacity:.15,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
+    layout();request();
+  }
+  function showRoute(i){
+    route=i;category='';focus=null;
+    const current=routes[i];ids=[...current.ids];
+    answer.innerHTML='<h3>'+current.question+'</h3><p>'+current.answer+'</p><span class="sub">查询依据</span>';
+    list(ids.map(id=>byId.get(id)));
+    change();
+  }
+  function showCategory(type){
+    category=type;focus=null;
+    const filtered=nodes.filter(n=>n.type===type);ids=filtered.map(n=>n.id);
+    answer.innerHTML='<h3>'+type+'</h3><p>共 '+filtered.length+' 个节点，选择一项查看关联记录。</p>';
+    list(filtered);change();
+  }
+  function showNode(id){
+    const n=byId.get(id);if(!n)return;
+    category='';focus=id;ids=[id,...new Set(n.neighbors.map(obj=>obj.other.id))];
+    answer.innerHTML='<span class="sub"><strong>'+n.type+'</strong></span><h3>'+n.label+'</h3><p>'+n.description+'</p>'+
+      n.facts.map(([k,v])=>'<dl><dt>'+k+'</dt><dd>'+v+'</dd></dl>').join('')+
+      '<p class="link-title">直接关联</p>';
+    const links=document.createElement('div');links.className='link-list';
+    for(const rel of n.neighbors){
+      const b=btn('',()=>showNode(rel.other.id));
+      const name=document.createElement('b');name.textContent=rel.other.label;
+      const word=document.createElement('span');word.textContent=rel.rel;
+      if(rel.out)b.append(word,name);else b.append(name,word);
+      b.setAttribute('aria-label',rel.out?n.label+rel.rel+rel.other.label:rel.other.label+rel.rel+n.label);
+      links.append(b);
+    }
+    answer.append(links);change();
+  }
+  // Lay out the current trace before distributing the surrounding connected records.
+  function layout(){
+    if(!w||!h)return;
+    const slim=w<486,tall=w/h<1.14;
+    const trace=tall?[[.22,.115],[.71,.125],[.76,.365],[.29,.366],[.21,.605],[.69,.605],[.64,.856]]:
+      [[.105,.32],[.27,.159],[.303,.541],[.5,.409],[.577,.766],[.763,.537],[.867,.199]];
+    const targets=ids.map(id=>byId.get(id));
+    let order=[...targets];
+    if(focus||category){
+      const main=!!focus, count=targets.length;
+      const central=main&&count<9;
+      if(central){
+        const circle=targets.slice(1);
+        circle.forEach((n,k)=>{
+          const a=Math.PI*2*k/Math.max(circle.length,2)+Math.PI*.05-(circle.length<3?0:Math.PI/2);
+          n.tx=w*(.5+.36*Math.cos(a));n.ty=h*(.445+.323*Math.sin(a));
+        });
+        targets[0].tx=w*.5;targets[0].ty=h*.45;
+      }else{
+        const cols=slim?Math.min(count,w<365&&count<=6?2:3):count>9?4:3;
+        const rows=Math.ceil(count/cols);
+        if(main){order.splice(0,1);order.splice(Math.floor(count*.5),0,targets[0])}
+        order.forEach((n,i)=>{
+          const row=Math.floor(i/cols),inRow=Math.min(cols,count-row*cols);
+          n.tx=w*(.5+((i%cols)-(inRow-1)*.5)*(.94/cols));
+          n.ty=h*(.43+((row+.5)/rows-.5)*.87);
+        });
+      }
+    } else targets.forEach((n,i)=>{n.tx=w*trace[i][0];n.ty=h*trace[i][1]});
+    const outer=nodes.filter(n=>!n.major);
+    for(const n of targets) {
+      const pad=Math.min(w*.24,Math.max(42,n.label.length*4.6+14));
+      n.tx=clamp(n.tx,pad,w-pad);n.ty=clamp(n.ty,34,h-(h<391?62:66));
+      if(n.tx<153&&n.ty>h-98)n.ty=h-105;
+    }
+    // A golden-angle distribution avoids regular rows. Use collision forces to clear labels.
+    outer.forEach((n,i)=>{
+      const a=n.index*2.399963+.68,r=Math.sqrt((i+1)/outer.length)*.538;
+      n.tx=w*(.5+r*Math.cos(a));n.ty=h*(.46+.89*r*Math.sin(a));
+    });
+    for(let step=0;step<34;step++){
+      for(const n of outer){
+        for(const m of nodes){
+          if(m===n)continue;
+          const dx=n.tx-m.tx,dy=n.ty-m.ty-(m.major?12:0);
+          const len=Math.max(.01,Math.hypot(dx,dy));
+          const r=m.major?(slim?49:65):Math.min(56,Math.sqrt(w*h/nodes.length)*.58);
+          if(len<r){n.tx+=dx/len*(r-len)*.44;n.ty+=dy/len*(r-len)*.44}
+        }
+        n.tx=clamp(n.tx,18,w-18);n.ty=clamp(n.ty,11,h-43);
+      }
+    }
+    for(const n of nodes)if(!n.x||reduce.matches){n.x=n.tx;n.y=n.ty}
+    request();
+  }
+  function resize(){
+    const box=net.getBoundingClientRect();
+    if(!box.width||!box.height)return;
+    w=box.width;h=box.height;dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    for(const n of nodes)n.halfWidth=n.b.lastElementChild.offsetWidth/2+4;
+    pins.clear();panX=panY=0;zoom=1;
+    layout();
+  }
+  function project(n){
+    const pos=pins.get(n.id);
+    let x=pos?pos.x:n.tx,y=pos?pos.y:n.ty;
+    if(!pos&&!reduce.matches){
+      const amt=n.major?2.7:6;
+      x+=Math.cos(phase*.83+n.index*1.5)*amt;y+=Math.sin(phase*.63+n.index)*amt;
+      if(!n.major&&energy>.01){
+        const dx=x-mouseX,dy=y-mouseY;
+        const force=.135*energy*Math.exp(-(dx*dx+dy*dy)/5900);
+        x+=force*dx;y+=force*dy;
+      }
+      if(drag&&drag.node&&n.neighbors.some(o=>o.other===drag.node)){
+        const p=pins.get(drag.node.id);
+        if(p){x+=clamp((p.x-drag.node.tx)*.25,-72,72);y+=clamp((p.y-drag.node.ty)*.25,-58,58)}
+      }
+    }
+    const amount=reduce.matches||drag?.node===n?1:needs;
+    n.x+=(x-n.x)*amount;n.y+=(y-n.y)*amount;
+    n.sx=(n.x-w*.5)*zoom+w*.5+panX;
+    n.sy=(n.y-h*.5)*zoom+h*.5+panY;
+    const el=n.b;
+    el.style.transform='translate3d('+n.sx.toFixed(2)+'px,'+n.sy.toFixed(2)+'px,0) translate(-50%,-50%)';
+    if(n===over||n.major){
+      const pad=n.halfWidth||Math.max(40,n.label.length*4.7+12);
+      el.lastElementChild.style.left='calc(50% + '+(clamp(n.sx,pad,w-pad)-n.sx)+'px)';
+    }
+  }
+  function line(e,hot=false){
+    const {a,b}=e,dx=b.sx-a.sx,dy=b.sy-a.sy;
+    const x=(a.sx+b.sx)/2-dy*(hot?.062:.135),y=(a.sy+b.sy)/2+dx*(hot?.062:.135);
+    ctx.moveTo(a.sx,a.sy);ctx.quadraticCurveTo(x,y,b.sx,b.sy);
+    if(!hot)return;
+    ctx.stroke();
+    if(!reduce.matches){
+      const mix=(phase*.47+a.index*.074)%1,u=1-mix;
+      ctx.beginPath();ctx.arc(u*u*a.sx+2*mix*u*x+mix*mix*b.sx,u*u*a.sy+2*u*mix*y+mix*mix*b.sy,2.7,0,Math.PI*2);
+      ctx.fillStyle='#1b67ff';ctx.fill();
+    }
+    if(w<650||category||focus||Math.hypot(dx,dy)<115)return;
+    const tx=(a.sx+b.sx)*.25+x*.5,ty=(a.sy+b.sy)*.25+y*.5;
+    ctx.font='13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const width=ctx.measureText(e.rel).width+14;
+    ctx.beginPath();ctx.fillStyle='rgba(244,250,255,.95)';
+    ctx.roundRect(tx-width*.5,ty-11,width,22,11);ctx.fill();ctx.fillStyle='#365ba1';ctx.fillText(e.rel,tx,ty);
+  }
+  function frame(now){
+    raf=0;
+    const dt=last?Math.min((now-last)/1000,.065):.017;last=now;
+    if(!reduce.matches)phase+=dt;
+    needs=1-Math.exp(-dt*9.5);
+    if(pointer){
+      if(energy<.01){mouseX=pointer.x;mouseY=pointer.y}
+      mouseX+=(pointer.x-mouseX)*needs;mouseY+=(pointer.y-mouseY)*needs;
+    }
+    energy+=((pointer&&!drag?1:0)-energy)*(1-Math.exp(-dt*6.2));
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    for(const n of nodes)project(n);
+    ctx.lineWidth=1;ctx.strokeStyle='rgba(77,145,232,.205)';ctx.beginPath();
+    for(const e of edges)if(!activeLinks.includes(e))line(e);ctx.stroke();
+    for(const e of edges)if(activeLinks.includes(e)||over===e.a||over===e.b||(category&&(e.a.type===category||e.b.type===category))){
+      ctx.lineWidth=activeLinks.includes(e)?2.1:1.34;
+      ctx.strokeStyle=activeLinks.includes(e)?'#4689f5':'#4689f581';ctx.beginPath();line(e,true);
+    }
+    if(!reduce.matches&&visible&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  function request(){if(!raf)raf=requestAnimationFrame(frame)}
+  function visibility(){cancelAnimationFrame(raf);raf=0;last=0;if(!document.hidden&&visible)request()}
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;visibility()}).observe(net);
+  new ResizeObserver(resize).observe(net);document.addEventListener('visibilitychange',visibility);
+  reduce.addEventListener('change',()=>{layout();visibility()});
+  function mousePoint(e){
+    const box=net.getBoundingClientRect();
+    return {x:(e.clientX-box.x-w/2-panX)/zoom+w/2,y:(e.clientY-box.y-h/2-panY)/zoom+h/2};
+  }
+  function clampView(){
+    const mx=w*(zoom*.5+.14),my=h*(zoom*.5+.14);
+    panX=clamp(panX,-mx,mx);panY=clamp(panY,-my,my);
+  }
+  net.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('.map-zoom'))return;
+    const el=e.target.closest('.g-node');
+    const n=el?byId.get(el.dataset.id):null;
+    if(e.pointerType==='touch'&&!n&&!dialog.open)return;
+    moved=false;drag={id:e.pointerId,node:n,startX:e.clientX,startY:e.clientY,panX,panY,x:n?.x,y:n?.y};
+    (el||net).setPointerCapture(e.pointerId);net.classList.add('holding');mark(n);
+  });
+  net.addEventListener('pointermove',e=>{
+    pointer=mousePoint(e);
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    moved=true;
+    if(drag.node){
+      const pad=drag.node.major?39:15;
+      const x=clamp(drag.x+dx/zoom,(pad-w/2-panX)/zoom+w/2,(w/2-pad-panX)/zoom+w/2);
+      const y=clamp(drag.y+dy/zoom,(24-h/2-panY)/zoom+h/2,(h/2-50-panY)/zoom+h/2);
+      pins.set(drag.node.id,{x,y});
+    }else{panX=drag.panX+dx;panY=drag.panY+dy;clampView()}
+    request();
+  });
+  function release(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(moved)skipClick=performance.now()+270;
+    drag=null;moved=false;net.classList.remove('holding');mark(null);
+  }
+  net.addEventListener('pointerup',release);net.addEventListener('pointercancel',release);
+  net.addEventListener('pointerleave',()=>{pointer=null;if(!drag)mark(null)});
+  function scale(f,x=w/2,y=h/2){
+    const old=zoom;zoom=clamp(old*f,.65,2.4);
+    panX=(panX+w/2-x)*zoom/old+x-w/2;panY=(panY+h/2-y)*zoom/old+y-h/2;
+    clampView();request();
+  }
+  mapButtons[0].onclick=()=>scale(1.22);mapButtons[1].onclick=()=>scale(1/1.22);
+  mapButtons[2].onclick=()=>{search.value='';hide();showRoute(route)};
+  net.addEventListener('wheel',e=>{
+    if(!dialog.open&&!e.ctrlKey)return;
+    e.preventDefault();
+    const box=net.getBoundingClientRect();scale(Math.exp(-e.deltaY*.0017),e.clientX-box.x,e.clientY-box.y);
+  },{passive:false});
+  expand.onclick=()=>{
+    if(dialog.open){dialog.close();return}
+    home.style.height=home.offsetHeight+'px';expand.setAttribute('autofocus','');dialog.append(atlas);dialog.showModal();hide();
+    expand.innerHTML=icon('<path d="m5 5 14 14M19 5 5 19"/>');expand.title='退出全屏';
+    expand.setAttribute('aria-label',expand.title);expand.focus({preventScroll:true});resize();
+  };
+  dialog.onclose=()=>{
+    home.append(atlas);home.style.height='';expand.removeAttribute('autofocus');hide();
+    expand.innerHTML=icon('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>');expand.title='全屏查看';
+    expand.setAttribute('aria-label',expand.title);expand.focus({preventScroll:true});resize();
+  };
+  function hide(){results.hidden=true;search.setAttribute('aria-expanded',false);search.removeAttribute('aria-activedescendant');sel=-1}
+  function pick(n){search.value='';hide();showNode(n.id);search.blur()}
+  function display(){
+    const q=search.value.toLowerCase().trim();
+    const rank=n=>n.label.toLowerCase()===q?0:n.label.toLowerCase().includes(q)?1:n.type===q?2:3;
+    matches=nodes.filter(n=>[n.label,n.type,n.id,...n.facts.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b));
+    if(!q)matches=ids.map(id=>byId.get(id));
+    results.replaceChildren();sel=-1;
+    matches.forEach((n,i)=>{
+      const b=btn(n.label,()=>pick(n));b.id='result-'+i;b.setAttribute('role','option');b.tabIndex=-1;
+      const t=document.createElement('small');t.textContent=n.type;b.append(t);results.append(b);
+    });
+    if(!matches.length)results.innerHTML='<p>未找到匹配项，请试试订单号或型号。</p>';
+    results.hidden=false;search.setAttribute('aria-expanded',true);
+  }
+  search.addEventListener('input',display);search.addEventListener('focus',display);search.addEventListener('click',display);
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!results.hidden){e.preventDefault();e.stopPropagation();hide();return}
+    if(e.key==='Tab'){hide();return}
+    if(e.isComposing)return;
+    if(e.key==='Enter'&&!results.hidden&&matches.length){e.preventDefault();pick(matches[Math.max(0,sel)]);return}
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();if(results.hidden)display();if(!matches.length)return;
+    sel=sel<0?(e.key==='ArrowUp'?matches.length-1:0):(sel+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+    [...results.children].forEach((b,i)=>b.setAttribute('aria-selected',sel===i));
+    search.setAttribute('aria-activedescendant','result-'+sel);
+    results.children[sel].scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.node-search'))hide()});
+  showRoute(0);resize();
+})();
