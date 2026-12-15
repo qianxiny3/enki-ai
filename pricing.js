@@ -64,8 +64,11 @@
       <p class="price-audience">${plan.audience}</p>
       <p class="price-amount"><strong>${amount(plan.price)}</strong><small>${plan.unit}</small></p>
       <ul>${plan.summary.map(line => `<li>${line}</li>`).join("")}</ul>
-      <button type="button" class="price-link" data-plan="${index}" aria-haspopup="dialog" aria-controls="price-details"
-        aria-label="查看${plan.name}明细">查看明细</button>
+      <div class="plan-actions">
+        <button type="button" class="price-link" data-plan="${index}" aria-haspopup="dialog" aria-controls="price-details"
+          aria-label="查看${plan.name}明细">查看明细</button>
+        <a href="#contact" data-consult="${plan.name}" aria-label="咨询${plan.name}">咨询方案</a>
+      </div>
     </article>`;
   }
 
@@ -141,7 +144,8 @@
         detail = `<dl class="price-custom">${customOptions.map(([name, price, scope]) => `
           <div><dt>${name}<strong>${amount(price)} 起</strong></dt><dd>${scope}</dd></div>`).join("")}</dl>`;
       }
-      dialogContent.innerHTML = `<p>${plan.description}</p>${detail}`;
+      dialogContent.innerHTML = `<p>${plan.description}</p>${detail}
+        <a class="dialog-consult primary" href="#contact" data-consult="${plan.name}">联系销售团队</a>`;
       dialog.showModal();
       dialogContent.scrollTop = 0;
     });

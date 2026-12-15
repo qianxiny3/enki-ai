@@ -1,0 +1,104 @@
+.nav-actions,.nav-contact,.plan-actions,.dialog-consult{display:flex;align-items:center;justify-content:center}
+.nav-actions{gap:10px}
+.nav-contact,.dialog-consult{border-radius:28px;padding:0 19px;min-height:42px;font-weight:520;font-size:.94rem;white-space:nowrap}
+.plan-actions{gap:clamp(12px,1.5vw,23px);margin-top:auto;flex-wrap:wrap;justify-content:flex-start}
+.plan-actions a{font-weight:520;color:var(--blue);font-size:.96rem;line-height:2.7}
+.plan-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.dialog-consult{width:fit-content;margin:22px 0 3px;font-size:1rem;min-height:46px}
+#contact{display:grid;grid-template-columns: minmax(0,.83fr) minmax(515px,1.17fr);gap:clamp(42px,6.7vw,112px);align-items:center;padding:clamp(28px,5.6vw,86px) 0 clamp(74px,10vw,156px);scroll-margin-top:6px}
+.sales-intro{padding-bottom:20px}
+.mail-art{display:block;width:clamp(120px,10.5vw,164px);height:auto;filter:drop-shadow(0 13px 17px #1663de28);margin-bottom:26px}
+.sales-intro h2{font-size:clamp(2.5rem,4.06vw,4.12rem)}
+.sales-intro p{max-width:24em;margin:20px 0 31px;color:#314f76;line-height:1.85}
+.sales-intro a{font-size:1rem;min-height:49px;padding-inline:23px}
+.sales-card{min-width:0;border-radius:32px;border:1px solid #fff;background:linear-gradient(130deg,#ffffffeb,#f5faffb8 64%,#ffffffd9);box-shadow:0 22px 80px -24px #2a60b841,0 4px 18px #3273c309,inset 0 0 0 1px #adcfff63;-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);padding:clamp(26px,2.65vw,42px)}
+#sales-form{display:grid;gap:23px;color:#142f57;font-size:1rem;line-height:1.55;font-weight:550}
+#sales-form small{font-weight:400;color:#586f8c;font-size:.82rem;margin-left:5px}
+.sales-extra{position:absolute;left:-9999px;width:1px;height:1px}
+.sales-plan{display:flex;align-items:center;gap:10px;color:#335778;font-size:.95rem;border-bottom:var(--hair);padding-bottom:12px}
+.sales-plan strong{color:#124ddb;font-weight:610}
+.sales-plan button{margin-left:auto;border-radius:50%;background:#e3efff;color:#174b95;width:32px;height:32px;font:1.4rem/1 Arial}
+.sales-plan button:hover{background:#ccdeff}
+.sales-services{margin:0;padding:0;border:none;min-width:0}
+.sales-services legend{padding:0;margin-bottom:11px}
+.sales-services div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.sales-services label{position:relative;cursor:pointer}
+.sales-services input{position:absolute;width:100%;height:100%;inset:0;margin:0;opacity:0;cursor:pointer}
+.sales-services span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;font-size:.94rem;font-weight:500;color:#345177;background:#f3f8ffcc;box-shadow:inset 0 0 0 1px #cedff7;border-radius:13px;transition:background .2s,color .2s,box-shadow .2s}
+.sales-services span:before{content:"";width:13px;height:13px;background:#fff;border:1px solid #aac5ea;border-radius:5px}
+.sales-services label:hover span{box-shadow:inset 0 0 0 1px #8ab2fa}
+.sales-services input:focus-visible+span{outline:3px solid #4384fd;outline-offset:2px}
+.sales-services input:checked+span{color:#1048ca;background:#e4f0ff;box-shadow:inset 0 0 0 1.4px #538bfc}
+.sales-services input:checked+span:before{background:#1c60f7 center/13px no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8l3 3 6-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border-color:#1c60f7}
+.sales-details{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+.sales-details input,.sales-need textarea{display:block;width:100%;margin-top:8px;border:1px solid #c6d9f3;border-radius:14px;padding:11px 15px;background:#ffffffd6;color:var(--ink);font:400 1rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:box-shadow .18s,border-color .18s}
+.sales-need textarea{resize:vertical;min-height:116px;max-height:380px}
+.sales-details input:focus,.sales-need textarea:focus{outline:none;border-color:#4384fd;box-shadow:0 0 0 3px #4e90ff26;background:white}
+.sales-card ::placeholder{color:#697f9e;opacity:1}
+.sales-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sales-bottom p{font-size:.8rem;font-weight:400;line-height:1.75;color:#526888}
+.sales-bottom p a{text-decoration:underline;text-underline-offset:3px}
+.sales-bottom button{min-height:50px;padding-inline:28px;font-size:1rem}
+#sales-form[aria-busy="true"] :is(button,input,textarea,label){cursor:progress}
+#sales-form[aria-busy="true"] button[type=submit]{opacity:.8;transform:none}
+#sales-form[aria-busy="true"] svg{border:2px solid #fff7;border-top-color:white;border-radius:50%;animation:mail-wait .85s linear infinite;width:17px;height:17px}
+#sales-form[aria-busy="true"] svg path{display:none}
+@keyframes mail-wait{to{transform:rotate(360deg)}}
+.sales-status{font-size:.9rem;color:#244c82;font-weight:450;line-height:1.6;margin-top:-7px}
+.sales-status.warning{color:#983e16}
+.sales-done{display:flex;align-items:center;flex-direction:column;text-align:center;justify-content:center;min-height:450px}
+.sales-done svg{width:68px;height:68px;padding:15px;border-radius:50%;color:#fff;background:linear-gradient(145deg,#44a9ff,#134ffa);box-shadow:0 12px 27px #1a66ec30;margin-bottom:26px}
+.sales-done p{font-size:1rem;max-width:23em;margin:12px 0 27px}
+.sales-done h3{outline:none}
+@media(max-width:1240px){
+  .nav-actions{gap:8px}
+  .nav-inner nav{gap:clamp(14px,1.9vw,24px)}
+  .nav-actions .nav-download{padding:0;width:42px}
+  .nav-download span{display:none}
+  .plan-actions .price-link{padding-inline:15px}
+}
+@media(max-width:1000px){
+  #contact{gap:32px;grid-template-columns:minmax(0,1fr) minmax(470px,1.7fr)}
+  .sales-intro h2{font-size:2.27rem}
+  .nav-inner nav{gap:14px}
+  .nav-contact{padding-inline:16px}
+  .nav-inner .logo{gap:6px}
+}
+@media(max-width:920px){
+  .nav-actions{margin-left:auto}
+  .nav-actions .nav-download{height:38px;width:38px}
+  .nav-contact{min-height:38px}
+  #contact{grid-template-columns:1fr;gap:36px;max-width:650px;margin:auto;padding-top:28px}
+  .sales-intro{text-align:center;padding:0}
+  .mail-art{width:96px;margin:0 auto 18px}
+  .sales-intro h2{font-size:clamp(2rem,6.4vw,3rem)}
+  .sales-intro p{margin:13px auto 19px;max-width:30em}
+  .sales-intro a{min-height:42px;font-size:.92rem}
+  .sales-done{min-height:310px}
+}
+@media(max-width:700px){
+  .nav-contact{min-height:36px;font-size:.87rem;padding:0 14px}
+  .nav-actions .nav-download svg{display:block}
+  .nav-actions .nav-download{height:36px;width:36px}
+}
+@media(max-width:560px){
+  footer>.wrap{width:92%}
+  #contact{gap:24px;padding-top:12px}
+  .sales-intro p{font-size:.95rem;max-width:94%;line-height:1.72}
+  .sales-card{border-radius:24px;padding:23px 17px}
+  #sales-form{gap:17px;font-size:.96rem}
+  .sales-details{grid-template-columns:1fr;gap:14px}
+  .sales-details input,.sales-need textarea{margin-top:6px;padding:10px 12px}
+  .sales-bottom{flex-direction:column-reverse;gap:12px;text-align:center}
+  .sales-bottom button{width:100%;min-height:48px}
+  .sales-bottom p{text-wrap:balance}
+  .sales-services div{gap:7px}
+  .sales-services span{gap:5px;font-size:.84rem;min-height:41px;border-radius:11px}
+  .sales-services span:before{width:12px;height:12px;border-radius:4px}
+  .sales-need textarea{min-height:110px;height:110px}
+}
+@media(max-width:405px){.nav-actions .nav-download{display:none}}
+@media(max-width:365px){
+  .sales-services div{grid-template-columns:repeat(2,1fr)}
+  .sales-card{padding:20px 14px}
+}

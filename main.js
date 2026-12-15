@@ -32,7 +32,7 @@
   const get=s=>document.querySelector(s);
   const all=s=>Array.from(document.querySelectorAll(s));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const head=get('.header'),hamburger=get('.menu-toggle'),links=all('nav a'),sections=links.map(a=>get(a.hash));
+  const head=get('.header'),hamburger=get('.menu-toggle'),links=all('nav a, .nav-contact'),sections=links.map(a=>get(a.hash));
   function toggle(value){head.classList.toggle('expanded',value);hamburger.setAttribute('aria-expanded',value);hamburger.setAttribute('aria-label',value?'收起导航':'打开导航')}
   hamburger.onclick=()=>toggle(!head.classList.contains('expanded'));
   document.addEventListener('click',e=>{if(!head.contains(e.target)||e.target.closest('a'))toggle(false)});
