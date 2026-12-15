@@ -8,12 +8,12 @@
   <title>ENKI AI · 企业知识图谱与 AI 岗位助手</title>
   <link rel="icon" type="image/png" href="./assets/brand.png">
   <link rel="stylesheet" href="./styles.css?v=20261215">
-  <link rel="stylesheet" href="./network.css?v=20261215">
+  <link rel="stylesheet" href="./network.css?v=20261215-3">
   <link rel="stylesheet" href="./scenes.css?v=20261215-2">
   <link rel="stylesheet" href="./pricing.css">
   <script src="./water.js" defer></script>
-  <script src="./network-data.js?v=20261215" defer></script>
-  <script src="./network.js?v=20261215" defer></script>
+  <script src="./network-data.js?v=20261215-3" defer></script>
+  <script src="./network.js?v=20261215-3" defer></script>
   <script src="./pricing.js" defer></script>
   <script src="./main.js?v=20261215" defer></script>
   <script src="./scenes.js?v=20261215-2" defer></script>
@@ -49,8 +49,8 @@
   </section>
   <section id="knowledge" class="graph-section">
     <div class="section-heading entrance">
-      <h2>一张图，串起商品与客户</h2>
-      <p>从一件商品找到细节图和证书，<br class="mobile-break">从一封询盘查到客户上次选了什么。</p>
+      <h2>一张图，串起每一笔订单</h2>
+      <p>选一笔订单，查看客户、商品和交付记录。<br class="mobile-break">点开任一节点，追溯关联订单。</p>
     </div>
     <div class="graph-home" id="graph-home">
       <div class="atlas" aria-label="交互式业务知识图谱">
@@ -60,6 +60,7 @@
             <input id="node-query" aria-label="搜索图谱节点" placeholder="搜索商品、客户、证书或订单…" autocomplete="off" type="search" spellcheck="false" aria-controls="search-list" aria-expanded="false" role="combobox" aria-autocomplete="list">
             <div id="search-list" role="listbox" hidden></div>
           </div>
+          <div class="order-switch" role="group" aria-label="按订单查看"></div>
           <span class="node-count"></span>
           <button class="icon-control expand" title="全屏查看" aria-label="全屏查看"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
         </div>

@@ -106,23 +106,23 @@ window.ENKI_DATA = (() => {
   link('RW-02','同类包装','MI-01');
 
   const orders = {
-    'RW-01':['EUR 24,780','包装方案确认中','分列三款商品和单件运输包装费。'],
-    'NL-01':['USD 18,460','样品已确认','客户指定每桌四椅，餐桌与餐椅分别计价。'],
-    'NL-02':['USD 14,680','追加订单待确认','沿用首批色板，另核对新款床和沙发的面料。'],
-    'HL-01':['AUD 16,920','生产排期中','模块沙发和旋转茶几配套发运。'],
-    'TB-01':['EUR 21,840','样板确认中','床和斗柜成套报价，保留面料和色板确认记录。']
+    'RW-01':['EUR 24,780','包装方案确认中','分列三款商品和单件运输包装费。',{table:'40 张',dresser:'20 件',shoe:'50 件'}],
+    'NL-01':['USD 18,460','样品已确认','客户指定每桌四椅，餐桌与餐椅分别计价。',{diningSet:'18 桌 72 椅',dresser:'30 件'}],
+    'NL-02':['USD 14,680','追加订单待确认','沿用首批色板，另核对新款床和沙发的面料。',{bed:'12 张',sofa:'4 套',dresser:'12 件'}],
+    'HL-01':['AUD 16,920','生产排期中','模块沙发和旋转茶几配套发运。',{sofa:'12 套',table:'18 张'}],
+    'TB-01':['EUR 21,840','样板确认中','床和斗柜成套报价，保留面料和色板确认记录。',{bed:'24 张',dresser:'24 件'}]
   };
-  for (const [id,[amount,status,terms]] of Object.entries(orders)) {
+  for (const [id,[amount,status,terms,quantities]] of Object.entries(orders)) {
     const account = id.slice(0,2), code = id.slice(3);
     const quote = account+'-QT-'+code, order = account+'-PO-'+code;
-    const items = inquiries[id][2], buyer = accounts[account][0];
+    const items = Object.keys(quantities), buyer = accounts[account][0];
     add(quote,'报价',quote,terms,{客户:buyer,报价版本:'V2',组合报价:amount});
     add(order,'订单',order,terms,{客户:buyer,订单进度:status,采购商品:items.map(k=>products[k][0]).join('、')});
     link(id,'形成报价',quote);
     link(quote,'对应订单',order);
     link(id,'转为订单',order);
     link(order,'采购客户',account);
-    link(order,'包含商品',...items);
+    for(const item of items)link(order,'采购 '+quantities[item],item);
   }
   link('NL-PO-01','二期补单','NL-PO-02');
   link('HL-02','追溯订单','HL-PO-01');
@@ -132,6 +132,10 @@ window.ENKI_DATA = (() => {
   for (const id of ['RW-PO-01','TB-PO-01']) link(id,'分批发运','EU-01');
   link('CA-01','集货厂家','dining','cabinet','living');
   link('EU-01','集货厂家','cabinet','living');
+
+  add('AU-01','履约与发运','悉尼展厅拼柜','按展厅采购要求合并沙发和茶几的装箱清单，结合生产排期安排集货。',{目的地:'悉尼',交付方式:'配套拼柜'});
+  link('HL-PO-01','拼柜发运','AU-01');
+  link('AU-01','集货厂家','living');
 
   const gallery = [
     ['open','展开全景','两层桌面错开，展示展开后的使用空间。','table-spec-1'],
@@ -153,15 +157,95 @@ window.ENKI_DATA = (() => {
   link('parcel','对应文件','report');
   link('table','匹配文件','report');
 
+  // Build the order views from the same customer, inquiry and SKU records.
+  // Paths contain only original links. A shortcut never makes an inquiry a sale.
+  const labels = {
+    'RW-01':'德国零售','NL-01':'酒店一期','NL-02':'酒店二期',
+    'HL-01':'悉尼展厅','TB-01':'里斯本酒店'
+  };
+  const followUps = {'RW-01':'RW-02','HL-01':'HL-02'};
+  const orderBook = Object.keys(orders).map(inquiry=>{
+    const buyer = inquiry.slice(0,2);
+    const [name,market,city] = accounts[buyer];
+    const [amount,status,,quantities] = orders[inquiry];
+    const id = inquiry.replace('-','-PO-');
+    return {id, label:labels[inquiry], buyer, name, market, city, amount, status, inquiry,
+      quote:inquiry.replace('-','-QT-'), items:Object.keys(quantities), quantities, records:[]};
+  });
+  const original = edges.slice();
+  const typeOf = new Map(nodes.map(n=>[n.id,n.type]));
+  const outgoing = (id,rel)=>original.filter(e=>e.from===id&&e.rel===rel).map(e=>e.to);
+  const pair = (a,b)=>[a,b].sort().join('|');
+  const linked = new Set(original.map(e=>pair(e.from,e.to)));
+  const groups = ['订单资料','商品资料','采购履约','同款参考'];
+  for(const order of orderBook){
+    const {id,buyer,market,quote,inquiry,items,records} = order;
+    const seen = new Set();
+    function bind(group,rel,...path){
+      const target = path.at(-1);
+      if(seen.has(target))return;
+      seen.add(target);
+      records.push({id:target,group,rel,path:[id,...path]});
+      if(!linked.has(pair(id,target))){
+        edges.push({from:id,to:target,rel,shortcut:true});
+        linked.add(pair(id,target));
+      }
+    }
+    bind(0,'采购客户',buyer);
+    bind(0,'客户市场',buyer,market);
+    bind(0,'来源询盘',inquiry);
+    bind(0,'对应报价',quote);
+    for(const manager of outgoing(inquiry,'跟进人'))bind(0,'客户经理',inquiry,manager);
+    const follow = followUps[inquiry];
+    if(follow)bind(0,follow==='RW-02'?'追加寄样':'售后询盘',inquiry,follow);
+    for(const item of items)bind(1,'采购 '+order.quantities[item],item);
+    for(const item of items){
+      for(const spec of outgoing(item,'商品属性')){
+        bind(1,'商品属性',item,spec);
+        for(const image of outgoing(spec,'对应图片'))bind(1,'商品图片',item,spec,image);
+        for(const cert of outgoing(spec,'匹配证书'))bind(1,'材质文件',item,spec,cert);
+      }
+      for(const file of outgoing(item,'匹配文件'))bind(1,'包装文件',item,file);
+    }
+    for(const {from,to} of original){
+      if(from===id&&typeOf.get(to)==='履约与发运')bind(2,'发运安排',to);
+    }
+    for(const item of items){
+      for(const factory of outgoing(item,'供货厂家'))bind(2,'供货厂家',item,factory);
+      for(const alternate of outgoing(item,'备选厂家'))bind(2,'备选厂家',item,alternate);
+    }
+    for(const need of inquiries[inquiry][3])bind(2,'采购要求',inquiry,need);
+    if(follow)for(const need of inquiries[follow][3])bind(2,'跟进要求',inquiry,follow,need);
+
+    // Link other orders by the actual ordered item, or by the documented repeat purchase.
+    for(const other of orderBook){
+      if(other===order)continue;
+      const common=items.find(item=>other.items.includes(item));
+      if(other.buyer===buyer)bind(0,other.inquiry==='NL-01'?'首期订单':'二期补单',other.id);
+      else if(common)bind(3,'同款订单',common,other.id);
+    }
+    // These buyers requested the same items but have no PO in this network.
+    for(const [key,[,,requested,needs]] of Object.entries(inquiries)){
+      const prospect=key.slice(0,2);
+      if(orderBook.some(o=>o.buyer===prospect))continue;
+      const common=items.find(item=>requested.includes(item));
+      if(!common)continue;
+      bind(3,'同款询盘',common,key);
+      bind(3,'同款询价方',common,key,prospect);
+      bind(3,'询价市场',common,key,prospect,accounts[prospect][1]);
+      for(const need of needs)bind(3,'同款询价要求',common,key,need);
+    }
+  }
+
   const routes = [
-    {title:'上品选图',links:[[0,1],[1,2],[1,3],[3,4],[4,5],[4,6]],
+    {title:'上品选图',links:[[0,1],[1,2],[1,3],[3,4],[4,5],[4,6],[3,7]],
       question:'这款旋转茶几还缺哪些细节图？',
       answer:'买家关心茶几怎么转、收起来多大。给 DLT-260526 的展开图配上收拢图和转轴特写，再按白蜡木材质匹配木纹图和木材来源证书。',
-      ids:['grain','table-spec-0','cert','table','table-spec-1','closed','pivot'], demo:0},
+      ids:['grain','table-spec-0','cert','table','table-spec-1','closed','pivot','RW-PO-01'], demo:0},
     {title:'询盘推荐',links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],
       question:'德国老客户想要两件样品，推荐哪一款？',
       answer:'Rhein Wohnen 上次选了能单件寄送的旋转茶几。这次优先推荐同款 DLT-260526，附展开和收拢图。再按外箱版本调出跌落测试报告。',
-      ids:['DE','RW','RW-01','table','RW-02','parcel','report'], demo:1},
+      ids:['RW-PO-01','RW','RW-01','table','RW-02','parcel','report'], demo:1},
     {title:'成交意愿',links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],
       question:'这次追加询盘值得优先跟进吗？',
       answer:'值得。过去只问加固包装的收纳项目仍在询价，要求先看样的酒店项目已下单。这次买家明确要两件样品，还提到追加采购。先确认收件地址和验样时间。',
@@ -179,5 +263,5 @@ window.ENKI_DATA = (() => {
       answer:'原订单包含 SU11 电动模块沙发和旋转茶几。先按沙发批次核对电机接口和面套色号，再请客厅家具厂确认库存，合并成一份备件清单。',
       ids:['HL','HL-02','parts','HL-PO-01','sofa','living','sofa-spec-1']}
   ];
-  return {nodes,edges,routes,gallery};
+  return {nodes,edges,routes,gallery,orderBook,groups};
 })();
