@@ -1,1606 +1,183 @@
-window.ENKI_DATA = {
-  "nodes": [
-    {
-      "id": "country-de",
-      "type": "国家",
-      "label": "德国",
-      "description": "Nordlicht 所在的出口市场。这批货物的目的港为汉堡。",
-      "facts": [
-        [
-          "市场代码",
-          "DE"
-        ],
-        [
-          "目的港",
-          "汉堡"
-        ],
-        [
-          "当地语言",
-          "德语"
-        ]
-      ]
-    },
-    {
-      "id": "client-de",
-      "type": "客户",
-      "label": "Nordlicht",
-      "description": "为德国门店采购通勤杯和手冲器具，要求按色号分箱。",
-      "facts": [
-        [
-          "所在国家",
-          "德国"
-        ],
-        [
-          "客户类型",
-          "家居用品零售商"
-        ],
-        [
-          "交付要求",
-          "按色号分箱"
-        ]
-      ]
-    },
-    {
-      "id": "country-jp",
-      "type": "国家",
-      "label": "日本",
-      "description": "Sora Kissa 所在的出口市场。这批货物的目的港为横滨。",
-      "facts": [
-        [
-          "市场代码",
-          "JP"
-        ],
-        [
-          "目的港",
-          "横滨"
-        ],
-        [
-          "当地语言",
-          "日语"
-        ]
-      ]
-    },
-    {
-      "id": "client-jp",
-      "type": "客户",
-      "label": "Sora Kissa",
-      "description": "为自有烘焙门店采购手冲器具，首批样品需由门店试用。",
-      "facts": [
-        [
-          "所在国家",
-          "日本"
-        ],
-        [
-          "客户类型",
-          "咖啡烘焙品牌"
-        ],
-        [
-          "交付要求",
-          "门店样品确认"
-        ]
-      ]
-    },
-    {
-      "id": "country-nl",
-      "type": "国家",
-      "label": "荷兰",
-      "description": "Riet Studio 所在的出口市场。这批货物的目的港为鹿特丹。",
-      "facts": [
-        [
-          "市场代码",
-          "NL"
-        ],
-        [
-          "目的港",
-          "鹿特丹"
-        ],
-        [
-          "当地语言",
-          "荷兰语"
-        ]
-      ]
-    },
-    {
-      "id": "client-nl",
-      "type": "客户",
-      "label": "Riet Studio",
-      "description": "为礼品系列采购手摇咖啡磨，要求备件与整机分开装箱。",
-      "facts": [
-        [
-          "所在国家",
-          "荷兰"
-        ],
-        [
-          "客户类型",
-          "生活方式品牌"
-        ],
-        [
-          "交付要求",
-          "备件单独装箱"
-        ]
-      ]
-    },
-    {
-      "id": "country-dk",
-      "type": "国家",
-      "label": "丹麦",
-      "description": "Fjord Form 所在的出口市场。这批货物的目的港为奥胡斯。",
-      "facts": [
-        [
-          "市场代码",
-          "DK"
-        ],
-        [
-          "目的港",
-          "奥胡斯"
-        ],
-        [
-          "当地语言",
-          "丹麦语"
-        ]
-      ]
-    },
-    {
-      "id": "client-dk",
-      "type": "客户",
-      "label": "Fjord Form",
-      "description": "采购木质托盘和陶瓷杯，按门店陈列计划分批收货。",
-      "facts": [
-        [
-          "所在国家",
-          "丹麦"
-        ],
-        [
-          "客户类型",
-          "设计家居买手店"
-        ],
-        [
-          "交付要求",
-          "按门店分批收货"
-        ]
-      ]
-    },
-    {
-      "id": "country-fr",
-      "type": "国家",
-      "label": "法国",
-      "description": "Maison Orme 所在的出口市场。这批货物的目的港为勒阿弗尔。",
-      "facts": [
-        [
-          "市场代码",
-          "FR"
-        ],
-        [
-          "目的港",
-          "勒阿弗尔"
-        ],
-        [
-          "当地语言",
-          "法语"
-        ]
-      ]
-    },
-    {
-      "id": "client-fr",
-      "type": "客户",
-      "label": "Maison Orme",
-      "description": "为独立咖啡馆配套采购玻璃分享壶和陶瓷杯。",
-      "facts": [
-        [
-          "所在国家",
-          "法国"
-        ],
-        [
-          "客户类型",
-          "餐厨器具经销商"
-        ],
-        [
-          "交付要求",
-          "提供法文说明"
-        ]
-      ]
-    },
-    {
-      "id": "country-us",
-      "type": "国家",
-      "label": "美国",
-      "description": "Pine & Coast 所在的出口市场。这批货物的目的港为西雅图。",
-      "facts": [
-        [
-          "市场代码",
-          "US"
-        ],
-        [
-          "目的港",
-          "西雅图"
-        ],
-        [
-          "当地语言",
-          "英语"
-        ]
-      ]
-    },
-    {
-      "id": "client-us",
-      "type": "客户",
-      "label": "Pine & Coast",
-      "description": "为户外系列采购小容量保温杯与便携咖啡磨，外盒需加贴条码。",
-      "facts": [
-        [
-          "所在国家",
-          "美国"
-        ],
-        [
-          "客户类型",
-          "户外用品品牌"
-        ],
-        [
-          "交付要求",
-          "外盒加贴条码"
-        ]
-      ]
-    },
-    {
-      "id": "mat-steel316",
-      "type": "材质",
-      "label": "316L 不锈钢",
-      "description": "用于接触饮品的保温杯内胆。",
-      "facts": [
-        [
-          "使用部位",
-          "杯内胆"
-        ],
-        [
-          "验收要点",
-          "材质证明与批次号"
-        ]
-      ]
-    },
-    {
-      "id": "mat-steel304",
-      "type": "材质",
-      "label": "304 不锈钢",
-      "description": "用于手冲壶壶身、部分杯内胆及研磨器机身。",
-      "facts": [
-        [
-          "使用部位",
-          "壶身、内胆或机身"
-        ],
-        [
-          "验收要点",
-          "板材牌号与表面处理"
-        ]
-      ]
-    },
-    {
-      "id": "mat-glass",
-      "type": "材质",
-      "label": "高硼硅玻璃",
-      "description": "用于透明分享壶，便于观察冲煮量和液面高度。",
-      "facts": [
-        [
-          "使用部位",
-          "分享壶壶身"
-        ],
-        [
-          "验收要点",
-          "杯壁外观与刻度位置"
-        ]
-      ]
-    },
-    {
-      "id": "mat-ceramic",
-      "type": "材质",
-      "label": "陶瓷",
-      "description": "咖啡磨使用陶瓷磨芯，随行杯使用带釉陶瓷杯身。",
-      "facts": [
-        [
-          "使用部位",
-          "磨芯或杯身"
-        ],
-        [
-          "验收要点",
-          "按部件核对材质与外观"
-        ]
-      ]
-    },
-    {
-      "id": "mat-walnut",
-      "type": "材质",
-      "label": "胡桃木",
-      "description": "用于托盘及手摇咖啡磨的握柄，保留天然木纹。",
-      "facts": [
-        [
-          "使用部位",
-          "托盘或握柄"
-        ],
-        [
-          "验收要点",
-          "纹理、色差与表面涂装"
-        ]
-      ]
-    },
-    {
-      "id": "product-tumbler",
-      "type": "产品",
-      "label": "保温杯",
-      "description": "双层真空结构，按容量、内胆材质和杯身颜色区分款式。",
-      "facts": [
-        [
-          "应用场景",
-          "通勤饮具"
-        ],
-        [
-          "选型要点",
-          "容量与内胆牌号"
-        ]
-      ]
-    },
-    {
-      "id": "product-kettle",
-      "type": "产品",
-      "label": "手冲壶",
-      "description": "细长出水嘴用于控制注水，按壶身容量和表面处理选型。",
-      "facts": [
-        [
-          "应用场景",
-          "手冲咖啡"
-        ],
-        [
-          "选型要点",
-          "容量与表面处理"
-        ]
-      ]
-    },
-    {
-      "id": "product-mill",
-      "type": "产品",
-      "label": "手摇咖啡磨",
-      "description": "旋转手柄驱动磨芯，磨芯尺寸决定备件是否通用。",
-      "facts": [
-        [
-          "应用场景",
-          "咖啡研磨"
-        ],
-        [
-          "选型要点",
-          "磨芯直径与备件数量"
-        ]
-      ]
-    },
-    {
-      "id": "product-cup",
-      "type": "产品",
-      "label": "陶瓷杯",
-      "description": "为咖啡门店提供不同容量和釉色的带柄杯。",
-      "facts": [
-        [
-          "应用场景",
-          "门店饮具"
-        ],
-        [
-          "选型要点",
-          "杯身容量与釉色色样"
-        ]
-      ]
-    },
-    {
-      "id": "product-server",
-      "type": "产品",
-      "label": "分享壶",
-      "description": "带刻度的玻璃壶可搭配手冲滤杯使用。",
-      "facts": [
-        [
-          "应用场景",
-          "咖啡分装"
-        ],
-        [
-          "选型要点",
-          "刻度位置与包装防护"
-        ]
-      ]
-    },
-    {
-      "id": "product-tray",
-      "type": "产品",
-      "label": "木托盘",
-      "description": "实木托盘用于陈列咖啡器具和端送饮品。",
-      "facts": [
-        [
-          "应用场景",
-          "餐桌陈列"
-        ],
-        [
-          "选型要点",
-          "尺寸与木纹色差"
-        ]
-      ]
-    },
-    {
-      "id": "model-vm-480",
-      "type": "型号",
-      "label": "VM-480",
-      "description": "岩灰色通勤保温杯，杯底预留激光刻字区。",
-      "facts": [
-        [
-          "容量",
-          "480 mL"
-        ],
-        [
-          "外观",
-          "岩灰"
-        ],
-        [
-          "内胆材质",
-          "316L 不锈钢"
-        ]
-      ]
-    },
-    {
-      "id": "model-vm-360",
-      "type": "型号",
-      "label": "VM-360",
-      "description": "小容量保温杯，附旋拧式杯盖。",
-      "facts": [
-        [
-          "容量",
-          "360 mL"
-        ],
-        [
-          "外观",
-          "松绿"
-        ],
-        [
-          "内胆材质",
-          "304 不锈钢"
-        ]
-      ]
-    },
-    {
-      "id": "model-pk-700",
-      "type": "型号",
-      "label": "PK-700",
-      "description": "小容量细口手冲壶，壶身采用哑黑涂层。",
-      "facts": [
-        [
-          "容量",
-          "700 mL"
-        ],
-        [
-          "外观",
-          "哑黑"
-        ],
-        [
-          "壶身材质",
-          "304 不锈钢"
-        ]
-      ]
-    },
-    {
-      "id": "model-pk-900",
-      "type": "型号",
-      "label": "PK-900",
-      "description": "拉丝银手冲壶，适合多人份冲煮。",
-      "facts": [
-        [
-          "容量",
-          "900 mL"
-        ],
-        [
-          "外观",
-          "拉丝银"
-        ],
-        [
-          "壶身材质",
-          "304 不锈钢"
-        ]
-      ]
-    },
-    {
-      "id": "model-mg-38",
-      "type": "型号",
-      "label": "MG-38",
-      "description": "配 38 mm 陶瓷磨芯和胡桃木握柄，磨芯可单独更换。",
-      "facts": [
-        [
-          "磨芯直径",
-          "38 mm"
-        ],
-        [
-          "外观",
-          "原木色"
-        ],
-        [
-          "磨芯材质",
-          "陶瓷"
-        ]
-      ]
-    },
-    {
-      "id": "model-mg-42",
-      "type": "型号",
-      "label": "MG-42",
-      "description": "配 42 mm 陶瓷磨芯和不锈钢机身，附便携收纳袋。",
-      "facts": [
-        [
-          "磨芯直径",
-          "42 mm"
-        ],
-        [
-          "外观",
-          "深灰"
-        ],
-        [
-          "磨芯材质",
-          "陶瓷"
-        ]
-      ]
-    },
-    {
-      "id": "model-cc-280",
-      "type": "型号",
-      "label": "CC-280",
-      "description": "雾白亮釉咖啡杯，配同色杯碟。",
-      "facts": [
-        [
-          "容量",
-          "280 mL"
-        ],
-        [
-          "外观",
-          "雾白"
-        ],
-        [
-          "杯身材质",
-          "陶瓷"
-        ]
-      ]
-    },
-    {
-      "id": "model-cc-360",
-      "type": "型号",
-      "label": "CC-360",
-      "description": "海盐蓝釉大容量带柄陶瓷杯。",
-      "facts": [
-        [
-          "容量",
-          "360 mL"
-        ],
-        [
-          "外观",
-          "海盐蓝"
-        ],
-        [
-          "杯身材质",
-          "陶瓷"
-        ]
-      ]
-    },
-    {
-      "id": "model-gs-600",
-      "type": "型号",
-      "label": "GS-600",
-      "description": "带 200、400 和 600 mL 三道容量刻度。",
-      "facts": [
-        [
-          "容量",
-          "600 mL"
-        ],
-        [
-          "外观",
-          "透明"
-        ],
-        [
-          "壶身材质",
-          "高硼硅玻璃"
-        ]
-      ]
-    },
-    {
-      "id": "model-wt-32",
-      "type": "型号",
-      "label": "WT-32",
-      "description": "长方形胡桃木托盘，四角采用圆角处理。",
-      "facts": [
-        [
-          "外形尺寸",
-          "32 × 22 cm"
-        ],
-        [
-          "外观",
-          "原木色"
-        ],
-        [
-          "盘身材质",
-          "胡桃木"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-de-26041",
-      "type": "询盘",
-      "label": "保温杯首单",
-      "description": "客户要求岩灰色保温杯采用 316L 内胆，杯底刻品牌标志。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26041"
-        ],
-        [
-          "询盘日期",
-          "2026-09-02"
-        ],
-        [
-          "意向数量",
-          "1,200 只"
-        ],
-        [
-          "意向型号",
-          "VM-480"
-        ]
-      ]
-    },
-    {
-      "id": "order-de-26041",
-      "type": "订单",
-      "label": "DE-26041",
-      "description": "Nordlicht 订购 1,200 只 VM-480 保温杯。杯底激光刻标，按色号装箱。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-09-08"
-        ],
-        [
-          "订单数量",
-          "1,200 只"
-        ],
-        [
-          "约定出货日",
-          "2026-10-22"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-jp-26042",
-      "type": "询盘",
-      "label": "手冲壶备货",
-      "description": "门店选定 700 mL 哑黑手冲壶，要求样壶试用后再排产。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26042"
-        ],
-        [
-          "询盘日期",
-          "2026-09-05"
-        ],
-        [
-          "意向数量",
-          "600 把"
-        ],
-        [
-          "意向型号",
-          "PK-700"
-        ]
-      ]
-    },
-    {
-      "id": "order-jp-26042",
-      "type": "订单",
-      "label": "JP-26042",
-      "description": "Sora Kissa 订购 600 把 PK-700 手冲壶。样壶已确认，按门店清单分装。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-09-12"
-        ],
-        [
-          "订单数量",
-          "600 把"
-        ],
-        [
-          "约定出货日",
-          "2026-10-28"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-nl-26043",
-      "type": "询盘",
-      "label": "咖啡磨备件",
-      "description": "客户要求按整机数量的 5% 增配陶瓷磨芯，并单独装箱。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26043"
-        ],
-        [
-          "询盘日期",
-          "2026-09-18"
-        ],
-        [
-          "意向数量",
-          "240 台"
-        ],
-        [
-          "意向型号",
-          "MG-38"
-        ]
-      ]
-    },
-    {
-      "id": "order-nl-26043",
-      "type": "订单",
-      "label": "NL-26043",
-      "description": "Riet Studio 订购 240 台 MG-38 手摇咖啡磨。另配 12 枚 38 mm 陶瓷磨芯。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-09-24"
-        ],
-        [
-          "订单数量",
-          "240 台"
-        ],
-        [
-          "约定出货日",
-          "2026-11-06"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-dk-26044",
-      "type": "询盘",
-      "label": "木托盘选样",
-      "description": "客户询问 32 cm 长的托盘能否按确认样控制木纹色差。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26044"
-        ],
-        [
-          "询盘日期",
-          "2026-09-23"
-        ],
-        [
-          "意向数量",
-          "360 件"
-        ],
-        [
-          "意向型号",
-          "WT-32"
-        ]
-      ]
-    },
-    {
-      "id": "order-dk-26044",
-      "type": "订单",
-      "label": "DK-26044",
-      "description": "Fjord Form 订购 360 件 WT-32 木托盘。按木纹确认样验收，分两批交付。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-10-02"
-        ],
-        [
-          "订单数量",
-          "360 件"
-        ],
-        [
-          "约定出货日",
-          "2026-11-19"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-fr-26045",
-      "type": "询盘",
-      "label": "分享壶刻度",
-      "description": "客户要求分享壶标出三道容量刻度，并随箱附法文说明。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26045"
-        ],
-        [
-          "询盘日期",
-          "2026-10-07"
-        ],
-        [
-          "意向数量",
-          "480 把"
-        ],
-        [
-          "意向型号",
-          "GS-600"
-        ]
-      ]
-    },
-    {
-      "id": "order-fr-26045",
-      "type": "订单",
-      "label": "FR-26045",
-      "description": "Maison Orme 订购 480 把 GS-600 分享壶。核对三道刻度及法文说明。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-10-14"
-        ],
-        [
-          "订单数量",
-          "480 把"
-        ],
-        [
-          "约定出货日",
-          "2026-11-25"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-us-26046",
-      "type": "询盘",
-      "label": "户外杯包装",
-      "description": "客户为户外系列选择 360 mL 松绿保温杯，要求每只外盒贴码。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26046"
-        ],
-        [
-          "询盘日期",
-          "2026-10-14"
-        ],
-        [
-          "意向数量",
-          "960 只"
-        ],
-        [
-          "意向型号",
-          "VM-360"
-        ]
-      ]
-    },
-    {
-      "id": "order-us-26046",
-      "type": "订单",
-      "label": "US-26046",
-      "description": "Pine & Coast 订购 960 只 VM-360 保温杯。按客户条码清单逐箱抽检。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-10-22"
-        ],
-        [
-          "订单数量",
-          "960 只"
-        ],
-        [
-          "约定出货日",
-          "2026-12-03"
-        ],
-        [
-          "订单状态",
-          "已发运"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-de-26047",
-      "type": "询盘",
-      "label": "大容量壶补货",
-      "description": "客户为节日组合补购 900 mL 拉丝银手冲壶。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26047"
-        ],
-        [
-          "询盘日期",
-          "2026-10-28"
-        ],
-        [
-          "意向数量",
-          "320 把"
-        ],
-        [
-          "意向型号",
-          "PK-900"
-        ]
-      ]
-    },
-    {
-      "id": "order-de-26047",
-      "type": "订单",
-      "label": "DE-26047",
-      "description": "Nordlicht 订购 320 把 PK-900 手冲壶。按色号分箱，核对组合装箱单。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-11-04"
-        ],
-        [
-          "订单数量",
-          "320 把"
-        ],
-        [
-          "约定出货日",
-          "2026-12-22"
-        ],
-        [
-          "订单状态",
-          "待出货"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-jp-26048",
-      "type": "询盘",
-      "label": "杯碟套装",
-      "description": "客户希望在 280 mL 雾白杯下配同色杯碟，先确认釉色。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26048"
-        ],
-        [
-          "询盘日期",
-          "2026-11-03"
-        ],
-        [
-          "意向数量",
-          "400 套"
-        ],
-        [
-          "意向型号",
-          "CC-280"
-        ]
-      ]
-    },
-    {
-      "id": "order-jp-26048",
-      "type": "订单",
-      "label": "JP-26048",
-      "description": "Sora Kissa 订购 400 套 CC-280 陶瓷杯。杯碟成套包装，按釉色样验收。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-11-11"
-        ],
-        [
-          "订单数量",
-          "400 套"
-        ],
-        [
-          "约定出货日",
-          "2026-12-28"
-        ],
-        [
-          "订单状态",
-          "质检中"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-dk-26049",
-      "type": "询盘",
-      "label": "蓝釉杯配货",
-      "description": "客户选定海盐蓝釉杯，要求分三家门店等量配货。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26049"
-        ],
-        [
-          "询盘日期",
-          "2026-11-13"
-        ],
-        [
-          "意向数量",
-          "720 只"
-        ],
-        [
-          "意向型号",
-          "CC-360"
-        ]
-      ]
-    },
-    {
-      "id": "order-dk-26049",
-      "type": "订单",
-      "label": "DK-26049",
-      "description": "Fjord Form 订购 720 只 CC-360 陶瓷杯。每家门店 240 只，按门店分箱。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-11-20"
-        ],
-        [
-          "订单数量",
-          "720 只"
-        ],
-        [
-          "约定出货日",
-          "2027-01-08"
-        ],
-        [
-          "订单状态",
-          "生产中"
-        ]
-      ]
-    },
-    {
-      "id": "inquiry-us-26050",
-      "type": "询盘",
-      "label": "便携磨套装",
-      "description": "客户希望便携咖啡磨随附收纳袋，包装上使用独立条码。",
-      "facts": [
-        [
-          "询盘编号",
-          "RFQ-26050"
-        ],
-        [
-          "询盘日期",
-          "2026-11-26"
-        ],
-        [
-          "意向数量",
-          "300 台"
-        ],
-        [
-          "意向型号",
-          "MG-42"
-        ]
-      ]
-    },
-    {
-      "id": "order-us-26050",
-      "type": "订单",
-      "label": "US-26050",
-      "description": "Pine & Coast 订购 300 台 MG-42 手摇咖啡磨。每台配 1 个收纳袋，外盒贴码。",
-      "facts": [
-        [
-          "下单日期",
-          "2026-12-04"
-        ],
-        [
-          "订单数量",
-          "300 台"
-        ],
-        [
-          "约定出货日",
-          "2027-01-26"
-        ],
-        [
-          "订单状态",
-          "生产中"
-        ]
-      ]
+// Public subset of the workbench furniture network. Only scenario accounts and orders.
+window.ENKI_DATA = (() => {
+  const nodes = [], edges = [];
+  const add = (id, type, label, description, fields = {}) => {
+    nodes.push({id, type, label, description, facts: Object.entries(fields)});
+  };
+  const link = (from, rel, ...targets) => {
+    for (const to of targets) {
+      if (!edges.some(e => e.from === from && e.to === to && e.rel === rel)) {
+        edges.push({from, to, rel});
+      }
     }
-  ],
-  "edges": [
-    {
-      "from": "country-de",
-      "to": "client-de",
-      "rel": "有客户"
-    },
-    {
-      "from": "country-jp",
-      "to": "client-jp",
-      "rel": "有客户"
-    },
-    {
-      "from": "country-nl",
-      "to": "client-nl",
-      "rel": "有客户"
-    },
-    {
-      "from": "country-dk",
-      "to": "client-dk",
-      "rel": "有客户"
-    },
-    {
-      "from": "country-fr",
-      "to": "client-fr",
-      "rel": "有客户"
-    },
-    {
-      "from": "country-us",
-      "to": "client-us",
-      "rel": "有客户"
-    },
-    {
-      "from": "product-tumbler",
-      "to": "model-vm-480",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-vm-480",
-      "to": "mat-steel316",
-      "rel": "内胆采用"
-    },
-    {
-      "from": "product-tumbler",
-      "to": "model-vm-360",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-vm-360",
-      "to": "mat-steel304",
-      "rel": "内胆采用"
-    },
-    {
-      "from": "product-kettle",
-      "to": "model-pk-700",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-pk-700",
-      "to": "mat-steel304",
-      "rel": "壶身采用"
-    },
-    {
-      "from": "product-kettle",
-      "to": "model-pk-900",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-pk-900",
-      "to": "mat-steel304",
-      "rel": "壶身采用"
-    },
-    {
-      "from": "product-mill",
-      "to": "model-mg-38",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-mg-38",
-      "to": "mat-ceramic",
-      "rel": "磨芯采用"
-    },
-    {
-      "from": "product-mill",
-      "to": "model-mg-42",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-mg-42",
-      "to": "mat-ceramic",
-      "rel": "磨芯采用"
-    },
-    {
-      "from": "product-cup",
-      "to": "model-cc-280",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-cc-280",
-      "to": "mat-ceramic",
-      "rel": "杯身采用"
-    },
-    {
-      "from": "product-cup",
-      "to": "model-cc-360",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-cc-360",
-      "to": "mat-ceramic",
-      "rel": "杯身采用"
-    },
-    {
-      "from": "product-server",
-      "to": "model-gs-600",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-gs-600",
-      "to": "mat-glass",
-      "rel": "壶身采用"
-    },
-    {
-      "from": "product-tray",
-      "to": "model-wt-32",
-      "rel": "可选型号"
-    },
-    {
-      "from": "model-wt-32",
-      "to": "mat-walnut",
-      "rel": "盘身采用"
-    },
-    {
-      "from": "model-mg-38",
-      "to": "mat-walnut",
-      "rel": "握柄采用"
-    },
-    {
-      "from": "model-mg-42",
-      "to": "mat-steel304",
-      "rel": "机身采用"
-    },
-    {
-      "from": "client-de",
-      "to": "inquiry-de-26041",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-de-26041",
-      "to": "order-de-26041",
-      "rel": "转为"
-    },
-    {
-      "from": "order-de-26041",
-      "to": "product-tumbler",
-      "rel": "订购"
-    },
-    {
-      "from": "order-de-26041",
-      "to": "model-vm-480",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-de",
-      "to": "order-de-26041",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-de-26041",
-      "to": "product-tumbler",
-      "rel": "询问"
-    },
-    {
-      "from": "client-jp",
-      "to": "inquiry-jp-26042",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-jp-26042",
-      "to": "order-jp-26042",
-      "rel": "转为"
-    },
-    {
-      "from": "order-jp-26042",
-      "to": "product-kettle",
-      "rel": "订购"
-    },
-    {
-      "from": "order-jp-26042",
-      "to": "model-pk-700",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-jp",
-      "to": "order-jp-26042",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-jp-26042",
-      "to": "product-kettle",
-      "rel": "询问"
-    },
-    {
-      "from": "client-nl",
-      "to": "inquiry-nl-26043",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-nl-26043",
-      "to": "order-nl-26043",
-      "rel": "转为"
-    },
-    {
-      "from": "order-nl-26043",
-      "to": "product-mill",
-      "rel": "订购"
-    },
-    {
-      "from": "order-nl-26043",
-      "to": "model-mg-38",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-nl",
-      "to": "order-nl-26043",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-nl-26043",
-      "to": "product-mill",
-      "rel": "询问"
-    },
-    {
-      "from": "client-dk",
-      "to": "inquiry-dk-26044",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-dk-26044",
-      "to": "order-dk-26044",
-      "rel": "转为"
-    },
-    {
-      "from": "order-dk-26044",
-      "to": "product-tray",
-      "rel": "订购"
-    },
-    {
-      "from": "order-dk-26044",
-      "to": "model-wt-32",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-dk",
-      "to": "order-dk-26044",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-dk-26044",
-      "to": "product-tray",
-      "rel": "询问"
-    },
-    {
-      "from": "client-fr",
-      "to": "inquiry-fr-26045",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-fr-26045",
-      "to": "order-fr-26045",
-      "rel": "转为"
-    },
-    {
-      "from": "order-fr-26045",
-      "to": "product-server",
-      "rel": "订购"
-    },
-    {
-      "from": "order-fr-26045",
-      "to": "model-gs-600",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-fr",
-      "to": "order-fr-26045",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-fr-26045",
-      "to": "product-server",
-      "rel": "询问"
-    },
-    {
-      "from": "client-us",
-      "to": "inquiry-us-26046",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-us-26046",
-      "to": "order-us-26046",
-      "rel": "转为"
-    },
-    {
-      "from": "order-us-26046",
-      "to": "product-tumbler",
-      "rel": "订购"
-    },
-    {
-      "from": "order-us-26046",
-      "to": "model-vm-360",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-us",
-      "to": "order-us-26046",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-us-26046",
-      "to": "product-tumbler",
-      "rel": "询问"
-    },
-    {
-      "from": "client-de",
-      "to": "inquiry-de-26047",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-de-26047",
-      "to": "order-de-26047",
-      "rel": "转为"
-    },
-    {
-      "from": "order-de-26047",
-      "to": "product-kettle",
-      "rel": "订购"
-    },
-    {
-      "from": "order-de-26047",
-      "to": "model-pk-900",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-de",
-      "to": "order-de-26047",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-de-26047",
-      "to": "product-kettle",
-      "rel": "询问"
-    },
-    {
-      "from": "client-jp",
-      "to": "inquiry-jp-26048",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-jp-26048",
-      "to": "order-jp-26048",
-      "rel": "转为"
-    },
-    {
-      "from": "order-jp-26048",
-      "to": "product-cup",
-      "rel": "订购"
-    },
-    {
-      "from": "order-jp-26048",
-      "to": "model-cc-280",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-jp",
-      "to": "order-jp-26048",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-jp-26048",
-      "to": "product-cup",
-      "rel": "询问"
-    },
-    {
-      "from": "client-dk",
-      "to": "inquiry-dk-26049",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-dk-26049",
-      "to": "order-dk-26049",
-      "rel": "转为"
-    },
-    {
-      "from": "order-dk-26049",
-      "to": "product-cup",
-      "rel": "订购"
-    },
-    {
-      "from": "order-dk-26049",
-      "to": "model-cc-360",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-dk",
-      "to": "order-dk-26049",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-dk-26049",
-      "to": "product-cup",
-      "rel": "询问"
-    },
-    {
-      "from": "client-us",
-      "to": "inquiry-us-26050",
-      "rel": "发起"
-    },
-    {
-      "from": "inquiry-us-26050",
-      "to": "order-us-26050",
-      "rel": "转为"
-    },
-    {
-      "from": "order-us-26050",
-      "to": "product-mill",
-      "rel": "订购"
-    },
-    {
-      "from": "order-us-26050",
-      "to": "model-mg-42",
-      "rel": "指定型号"
-    },
-    {
-      "from": "client-us",
-      "to": "order-us-26050",
-      "rel": "下单"
-    },
-    {
-      "from": "inquiry-us-26050",
-      "to": "product-mill",
-      "rel": "询问"
-    },
-    {
-      "from": "product-kettle",
-      "to": "product-server",
-      "rel": "搭配使用"
-    },
-    {
-      "from": "product-mill",
-      "to": "product-kettle",
-      "rel": "与之配套使用"
-    },
-    {
-      "from": "product-tray",
-      "to": "product-cup",
-      "rel": "用于摆放"
-    },
-    {
-      "from": "product-tray",
-      "to": "product-server",
-      "rel": "用于摆放"
+  };
+
+  const markets = {DE:'德国', CA:'加拿大', AU:'澳大利亚', FR:'法国', PT:'葡萄牙'};
+  const accounts = {
+    RW:['Rhein Wohnen','DE','汉堡','家具零售与电商','偏好能单件寄送的包装，批量采购前会先看样。'],
+    NL:['Northline Hospitality','CA','温哥华','酒店家具采购','分两期采购家具，公共区和客房沿用同一版胡桃色板。'],
+    HL:['Harbour Living','AU','悉尼','家具展厅','展厅常把组合沙发和旋转茶几一起采购，关注面套和电机备件。'],
+    AM:['Atelier Maison','FR','巴黎','室内设计','公寓家具按图纸复核尺寸，餐桌和斗柜需要统一木色。'],
+    TB:['Tagus Boutique Hotel','PT','里斯本','精品酒店','床和斗柜成套采购，大货前先核对面料样和木色板。'],
+    MI:['Maple Interior Supply','CA','多伦多','项目家具经销','收纳家具需要加固包装，并随箱附上统一的装配说明。']
+  };
+  for (const [id, name] of Object.entries(markets)) {
+    add(id,'国家',name,'查看这个市场的客户、选品记录与采购订单。',{市场代码:id});
+  }
+  for (const [id,[name,market,city,segment,description]] of Object.entries(accounts)) {
+    add(id,'客户',name,description,{国家:markets[market],城市:city,采购类型:segment});
+    link(id,'所在市场',market);
+  }
+  const factories = {
+    living:['客厅家具厂','旋转茶几、模块沙发','转轴结构、面料与备件版本'],
+    cabinet:['柜体与卧室家具厂','斗柜、鞋架和软包床','木色、面料和拆装包装'],
+    dining:['餐厅家具厂','餐桌椅组合','台面尺寸与椅架饰面'],
+    partner:['协作家具厂','餐厅家具与柜体加工','备选产能和色板版本']
+  };
+  for (const [id,[name,range,checks]] of Object.entries(factories)) {
+    add(id,'厂家',name,'按供货品类查找配套资料和生产条件。',{供货范围:range,核对事项:checks});
+  }
+  const products = {
+    table:['白蜡木旋转茶几','DLT-260526','living','旋转咖啡桌的两层桌面可以错开使用。买家常问展开方式、木纹和转轴结构。',['白蜡木','双层旋转桌面']],
+    dresser:['胡桃色六斗柜','DE-2308','cabinet','酒店与公寓常用的六抽屉储物柜，补单时按上次确认的木色配套。',['胡桃色','柜宽 120 cm']],
+    sofa:['电动模块沙发','SU11','living','展厅可按空间组合座位，售后需核对原订单的电机版本与面套色号。',['电动躺位','可换面套']],
+    bed:['蘑菇灰软包床','SJ008','cabinet','酒店卧室用软包床，与同批斗柜一起核对面料和木色。',['蘑菇灰面料','160 × 200 cm']],
+    shoe:['旋转鞋架','木质收纳系列','cabinet','旋转式收纳家具，电商发货时需核对拆装尺寸与护角。',['360° 旋转']],
+    diningSet:['大理石餐桌椅','VAH-1029','dining','餐桌与餐椅组合，酒店项目按实际桌数和椅数分别报价。',['大理石台面','标准六椅组合']]
+  };
+  for (const [id,[name,sku,factory,description,attrs]] of Object.entries(products)) {
+    add(id,'商品',name,description,{型号:sku,商品属性:attrs.join(' · '),供货厂家:factories[factory][0]});
+    link(id,'供货厂家',factory);
+    attrs.forEach((label,i) => {
+      const key = id+'-spec-'+i;
+      add(key,'商品属性',label,name+'的商品档案。',{适用商品:name,型号:sku});
+      link(id,'商品属性',key);
+    });
+  }
+  for (const id of ['diningSet','dresser','shoe']) link(id,'备选厂家','partner');
+  link('table','配套采购','sofa');
+  link('bed','配套采购','dresser');
+  link('diningSet','配套采购','dresser');
+  link('dresser','配套采购','shoe');
+
+  const needs = {
+    parcel:['电商运输包装','按单件寄送要求核对护角、外箱和跌落测试规格。'],
+    sample:['大货前寄样','先寄实物或材料样，等客户确认后再安排大货。'],
+    papers:['材质文件','按具体型号和销售市场查找材料证明及检测文件。'],
+    walnut:['统一胡桃色','餐椅、柜体和配套家具使用同一版客户确认色板。'],
+    combine:['拼柜交付','多家工厂分别确认装箱清单和集货时间，再合并订舱。'],
+    fabric:['面料确认','按色号和样片版本确认面料，避免凭照片选色。'],
+    parts:['备件服务','按原订单批次匹配电机和替换面套，核实库存后再报价。'],
+    size:['尺寸复核','按项目图纸核对产品尺寸和包装尺寸。'],
+    repeat:['复购颜色一致','追加订单先调出首批签样记录，确认是否沿用。'],
+    manual:['装配说明','统一各款产品的零件编号、装配图和随箱语言版本。']
+  };
+  for (const [id,[name,description]] of Object.entries(needs)) add(id,'采购要求',name,description);
+  add('europe','客户经理','欧洲客户经理','负责欧洲买家的寄样、报价与包装确认。');
+  add('overseas','客户经理','项目客户经理','跟进酒店分期采购、展厅选品和配件需求。');
+
+  const inquiries = {
+    'RW-01':['德国零售选品','旋转茶几 40 张、六斗柜 20 件、旋转鞋架 50 件。请分别报价，三款都要能用快递单件寄送。',['table','dresser','shoe'],['parcel','sample','papers']],
+    'RW-02':['茶几追加寄样','上次选的旋转茶几，能先寄两张样品吗？请确认外箱跌落测试标准。样品合适的话，我们会考虑追加。',['table'],['sample','parcel','size']],
+    'NL-01':['酒店首期配套','温哥华酒店需要 18 张餐桌、72 把餐椅和 30 件六斗柜。餐椅和柜体能统一胡桃色吗？',['diningSet','dresser'],['walnut','combine','sample']],
+    'NL-02':['二期客房补单','再加 12 张软包床、4 套模块沙发和 12 件斗柜。能沿用首批确认的颜色吗？',['bed','sofa','dresser'],['repeat','fabric','combine']],
+    'HL-01':['悉尼展厅选品','需要 12 套电动沙发和 18 张旋转茶几。请对比面料方案，并确认能否一起发运。',['sofa','table'],['combine','fabric','parts']],
+    'HL-02':['展厅备件询价','上次展厅的电动沙发有配套电机和备用面套吗？我们想合并采购一批售后备件。',['sofa'],['parts','fabric']],
+    'AM-01':['巴黎公寓配套','需要 8 套餐桌椅和 16 件斗柜，请核对尺寸、木色和最早能一起交货的时间。',['diningSet','dresser'],['walnut','size','combine']],
+    'TB-01':['酒店卧室寄样','需要 24 张 SJ008 软包床和 24 件配套斗柜。批量生产前，想先确认面料样和色板。',['bed','dresser'],['sample','fabric','walnut']],
+    'MI-01':['多伦多收纳系列','请报 60 件斗柜和 80 件旋转鞋架的价格。请提供统一的装配说明和加固包装方案。',['dresser','shoe'],['parcel','manual']]
+  };
+  for (const [id,[name,body,items,requirements]] of Object.entries(inquiries)) {
+    const account = id.slice(0,2);
+    const [buyer,market] = accounts[account];
+    add(id,'历史询盘',name,body,{询盘编号:id,采购客户:buyer,采购要求:requirements.map(k=>needs[k][0]).join('、')});
+    link(account,'发起询盘',id);
+    link(id,'采购要求',...requirements);
+    link(id,'跟进人',['FR','PT','DE'].includes(market)?'europe':'overseas');
+    for (const item of items) {
+      link(market,'市场需求',item);
+      link(id,'询问商品',item);
     }
-  ],
-  "routes": [
-    {
-      "title": "核对内胆材质",
-      "question": "德国客户 Nordlicht 首单的保温杯用了哪种内胆？",
-      "answer": "订单 DE-26041 共 1,200 只，型号为 VM-480，容量 480 mL。内胆采用 316L 不锈钢，符合询盘要求。",
-      "ids": [
-        "country-de",
-        "client-de",
-        "inquiry-de-26041",
-        "order-de-26041",
-        "product-tumbler",
-        "model-vm-480",
-        "mat-steel316"
-      ]
-    },
-    {
-      "title": "查询出货日期",
-      "question": "日本客户 Sora Kissa 的哑黑手冲壶约定哪天出货？",
-      "answer": "订单 JP-26042 约定于 2026 年 10 月 28 日出货，共 600 把 PK-700。每把容量为 700 mL，壶身采用 304 不锈钢。",
-      "ids": [
-        "country-jp",
-        "client-jp",
-        "inquiry-jp-26042",
-        "order-jp-26042",
-        "product-kettle",
-        "model-pk-700",
-        "mat-steel304"
-      ]
-    },
-    {
-      "title": "计算备件数量",
-      "question": "荷兰客户 Riet Studio 的咖啡磨要多配多少磨芯？",
-      "answer": "订单 NL-26043 共 240 台 MG-38。按询盘约定的 5% 计算，需另配 12 枚直径 38 mm 的陶瓷磨芯，单独装箱。",
-      "ids": [
-        "country-nl",
-        "client-nl",
-        "inquiry-nl-26043",
-        "order-nl-26043",
-        "product-mill",
-        "model-mg-38",
-        "mat-ceramic"
-      ]
-    }
-  ]
-};
+  }
+  link('RW-01','追加寄样','RW-02');
+  link('NL-01','二期补单','NL-02');
+  link('HL-01','售后跟进','HL-02');
+  link('RW-02','同类寄样','TB-01');
+  link('RW-02','同类包装','MI-01');
+
+  const orders = {
+    'RW-01':['EUR 24,780','包装方案确认中','分列三款商品和单件运输包装费。'],
+    'NL-01':['USD 18,460','样品已确认','客户指定每桌四椅，餐桌与餐椅分别计价。'],
+    'NL-02':['USD 14,680','追加订单待确认','沿用首批色板，另核对新款床和沙发的面料。'],
+    'HL-01':['AUD 16,920','生产排期中','模块沙发和旋转茶几配套发运。'],
+    'TB-01':['EUR 21,840','样板确认中','床和斗柜成套报价，保留面料和色板确认记录。']
+  };
+  for (const [id,[amount,status,terms]] of Object.entries(orders)) {
+    const account = id.slice(0,2), code = id.slice(3);
+    const quote = account+'-QT-'+code, order = account+'-PO-'+code;
+    const items = inquiries[id][2], buyer = accounts[account][0];
+    add(quote,'报价',quote,terms,{客户:buyer,报价版本:'V2',组合报价:amount});
+    add(order,'订单',order,terms,{客户:buyer,订单进度:status,采购商品:items.map(k=>products[k][0]).join('、')});
+    link(id,'形成报价',quote);
+    link(quote,'对应订单',order);
+    link(id,'转为订单',order);
+    link(order,'采购客户',account);
+    link(order,'包含商品',...items);
+  }
+  link('NL-PO-01','二期补单','NL-PO-02');
+  link('HL-02','追溯订单','HL-PO-01');
+  add('CA-01','履约与发运','温哥华拼柜','按酒店分期订单汇总箱单，分别确认各厂集货窗口后再订舱。',{路线:'上海港 → 温哥华',核对单据:'分厂箱单、订舱单'});
+  add('EU-01','履约与发运','欧洲分批发运','零售与酒店订单分开核对外箱标签、目的港和交付窗口。',{目的地:'汉堡、里斯本',核对单据:'装箱清单、包装确认单'});
+  for (const id of ['NL-PO-01','NL-PO-02']) link(id,'拼柜发运','CA-01');
+  for (const id of ['RW-PO-01','TB-PO-01']) link(id,'分批发运','EU-01');
+  link('CA-01','集货厂家','dining','cabinet','living');
+  link('EU-01','集货厂家','cabinet','living');
+
+  const gallery = [
+    ['open','展开全景','两层桌面错开，展示展开后的使用空间。','table-spec-1'],
+    ['closed','收拢效果','与展开图并排展示，让买家比较收拢前后的占地。','table-spec-1'],
+    ['grain','木纹特写','放大桌面纹理和边缘收口，方便买家核对材质。','table-spec-0'],
+    ['pivot','转轴结构','从侧面展示上下桌面如何连接，回答买家关于旋转结构的问题。','table-spec-1']
+  ].map(([id,label,description,spec]) => {
+    const image = './assets/table-'+id+'.jpg';
+    add(id,'商品图片',label,description,{适用型号:products.table[1],图片用途:id==='open'?'商品主图':'详情页补图'});
+    nodes.at(-1).image = image;
+    link(spec,'对应图片',id);
+    return {id,label,image};
+  });
+  add('cert','证书','木材来源证书','根据茶几型号、木材种类和供货厂家，关联产品档案中的木材来源证书。',{商品型号:'DLT-260526',材质:'白蜡木',供货厂家:'客厅家具厂'});
+  add('report','证书','外箱跌落报告','按商品型号和外箱版本，调出对应的测试标准和包装记录。',{商品型号:'DLT-260526',适用环节:'电商运输包装'});
+  link('living','提供文件','cert');
+  link('table-spec-0','匹配证书','cert');
+  link('papers','对应文件','cert');
+  link('parcel','对应文件','report');
+  link('table','匹配文件','report');
+
+  const routes = [
+    {title:'上品选图',links:[[0,1],[1,2],[1,3],[3,4],[4,5],[4,6]],
+      question:'这款旋转茶几还缺哪些细节图？',
+      answer:'买家关心茶几怎么转、收起来多大。给 DLT-260526 的展开图配上收拢图和转轴特写，再按白蜡木材质匹配木纹图和木材来源证书。',
+      ids:['grain','table-spec-0','cert','table','table-spec-1','closed','pivot'], demo:0},
+    {title:'询盘推荐',links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],
+      question:'德国老客户想要两件样品，推荐哪一款？',
+      answer:'Rhein Wohnen 上次选了能单件寄送的旋转茶几。这次优先推荐同款 DLT-260526，附展开和收拢图。再按外箱版本调出跌落测试报告。',
+      ids:['DE','RW','RW-01','table','RW-02','parcel','report'], demo:1},
+    {title:'成交意愿',links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],
+      question:'这次追加询盘值得优先跟进吗？',
+      answer:'值得。过去只问加固包装的收纳项目仍在询价，要求先看样的酒店项目已下单。这次买家明确要两件样品，还提到追加采购。先确认收件地址和验样时间。',
+      ids:['MI-01','parcel','RW-02','sample','TB-01','TB-QT-01','TB-PO-01'], demo:1},
+    {title:'组合报价',links:[[0,1],[1,2],[2,3],[2,4],[2,5],[5,6]],
+      question:'18 张餐桌，按套装报价会多算多少把椅子？',
+      answer:'VAH-1029 标配六椅，18 套共 108 把。酒店首单只要 72 把，按每桌四椅拆开报价。另列 30 件六斗柜，餐椅和柜体按同一版色板核价。',
+      ids:['diningSet-spec-1','diningSet','NL-01','dresser','walnut','NL-QT-01','NL-PO-01']},
+    {title:'复购补单',links:[[0,1],[1,2],[2,3],[3,4],[3,5],[5,6]],
+      question:'二期客房补单，怎样和首批家具配色？',
+      answer:'从 Northline 的首单找回胡桃色板，沿用到新增的 12 件斗柜。软包床和模块沙发另寄面料样，等买家确认后再安排拼柜。',
+      ids:['walnut','NL-01','NL','NL-02','repeat','NL-PO-02','CA-01']},
+    {title:'售后备件',links:[[0,1],[1,2],[1,3],[3,4],[4,5],[4,6]],
+      question:'悉尼展厅需要哪一版电机和面套？',
+      answer:'原订单包含 SU11 电动模块沙发和旋转茶几。先按沙发批次核对电机接口和面套色号，再请客厅家具厂确认库存，合并成一份备件清单。',
+      ids:['HL','HL-02','parts','HL-PO-01','sofa','living','sofa-spec-1']}
+  ];
+  return {nodes,edges,routes,gallery};
+})();

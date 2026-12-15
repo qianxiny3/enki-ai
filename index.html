@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5faff">
-  <meta name="description" content="ENKI AI 帮助外贸企业、工厂和跨境团队建立业务知识图谱、配置 AI 岗位助手，并提供岗位培训与 12 个月陪跑。">
+  <meta name="description" content="ENKI AI 帮助外贸企业、工厂和跨境团队建立业务知识图谱，用 AI 岗位助手自动上品、接待询盘，并提供岗位培训与 12 个月陪跑。">
   <title>ENKI AI · 企业知识图谱与 AI 岗位助手</title>
   <link rel="icon" type="image/png" href="./assets/brand.png">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./network.css">
+  <link rel="stylesheet" href="./styles.css?v=20261215">
+  <link rel="stylesheet" href="./network.css?v=20261215">
+  <link rel="stylesheet" href="./scenes.css?v=20261215">
   <link rel="stylesheet" href="./pricing.css">
   <script src="./water.js" defer></script>
-  <script src="./network-data.js" defer></script>
-  <script src="./network.js" defer></script>
+  <script src="./network-data.js?v=20261215" defer></script>
+  <script src="./network.js?v=20261215" defer></script>
   <script src="./pricing.js" defer></script>
-  <script src="./main.js" defer></script>
+  <script src="./main.js?v=20261215" defer></script>
+  <script src="./scenes.js?v=20261215" defer></script>
 </head>
 <body id="top">
 <header class="header">
@@ -47,15 +49,15 @@
   </section>
   <section id="knowledge" class="graph-section">
     <div class="section-heading entrance">
-      <h2>一张图，看清业务关系</h2>
-      <p>选一笔订单，沿着询盘找到客户，再追溯产品型号和材质。</p>
+      <h2>一张图，串起商品与客户</h2>
+      <p>从一件商品找到细节图和证书，<br class="mobile-break">从一封询盘查到客户上次选了什么。</p>
     </div>
     <div class="graph-home" id="graph-home">
       <div class="atlas" aria-label="交互式业务知识图谱">
         <div class="trace-top">
           <div class="node-search">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5"/></svg>
-            <input id="node-query" aria-label="搜索图谱节点" placeholder="搜索客户、订单、型号…" autocomplete="off" type="search" spellcheck="false" aria-controls="search-list" aria-expanded="false" role="combobox" aria-autocomplete="list">
+            <input id="node-query" aria-label="搜索图谱节点" placeholder="搜索商品、客户、证书或订单…" autocomplete="off" type="search" spellcheck="false" aria-controls="search-list" aria-expanded="false" role="combobox" aria-autocomplete="list">
             <div id="search-list" role="listbox" hidden></div>
           </div>
           <span class="node-count"></span>
@@ -81,22 +83,28 @@
   <section class="scene-section" id="scenes">
     <div class="wrap">
       <div class="section-heading entrance">
-        <h2>为每个岗位，配好 AI 助手</h2>
-        <p>AI 负责整理和核对资料。价格、交期和对外承诺，由业务负责人确认。</p>
+        <h2>电商团队的 AI 岗位助手</h2>
+        <p>上品时，补齐买家关心的细节。<br class="mobile-break">接待时，按客户以往的偏好推荐商品。</p>
       </div>
-      <div class="scene-tabs" role="tablist" aria-label="选择岗位任务"></div>
-      <div class="task-view" role="tabpanel" id="task-view">
-        <div class="task-material">
-          <div class="paper-tag"></div>
-          <h3 id="task-title"></h3><p class="source-body"></p>
-          <div class="source-list"></div>
+      <div class="desk" role="region" aria-label="电商岗位助手" aria-roledescription="轮播">
+        <div class="desk-bar">
+          <div class="desk-name"><img src="./assets/brand.png" alt="" width="32">ENKI AI</div>
+          <div class="desk-switch" role="group" aria-label="切换岗位">
+            <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM8 4.5l9 5M3 7l9 5 9-5M12 12v10"/></svg>自动上品</button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19H4l-2 2V8a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5zM7 9h10m-10 5h5"/></svg>自动接待</button>
+          </div>
+          <button class="desk-play" type="button" aria-label="暂停播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 4 12 8-12 8z"/></svg></button>
         </div>
-        <div class="task-result">
-          <div class="assistant-name"><img src="./assets/brand.png" width="35" alt="">ENKI AI</div>
-          <div class="task-output"></div>
-          <div class="task-confirm"></div>
+        <div class="desk-body">
+          <div class="desk-window"></div>
+          <div class="desk-logic">
+            <div class="desk-title"><h3></h3><span aria-hidden="true"></span></div>
+            <div class="desk-steps" role="group" aria-label="选择步骤"></div>
+            <button type="button" class="desk-trace">查看图谱依据<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
+      <div class="scene-cases" aria-label="更多应用场景"></div>
     </div>
   </section>
   <section class="implementation" id="delivery">

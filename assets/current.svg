@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="blue" x1=".04" y1=".65" x2=".94" y2=".4">
+      <stop stop-color="#56cdff"/><stop offset=".25" stop-color="#5e8cff"/><stop offset=".54" stop-color="#5183fc"/>
+      <stop offset=".76" stop-color="#98beff"/><stop offset=".89" stop-color="#87caff"/><stop offset="1" stop-color="#bba8ff"/>
+    </linearGradient>
+    <linearGradient id="ice" x1=".12" y1=".77" x2="1" y2=".03">
+      <stop stop-color="#c7f8ff"/><stop offset=".27" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#5b99ff"/><stop offset=".81" stop-color="#efffff"/><stop offset="1" stop-color="#eeeaff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+    <path id="edge" d="M-40 50C190 82 359 649 687 530S1010 6 1297 96"/>
+  </defs>
+  <path d="M-40 50C190 82 359 649 687 530S1010 6 1297 96L1310 262C1092 62 856 705 565 650S164 326-40 350Z" fill="url(#blue)"/>
+  <path d="M-45 211C159 151 317 597 575 550S1027 118 1286 114C1035 46 913 611 547 694S238 334-45 211Z" fill="url(#ice)"/>
+  <path d="M-66 500C144 283 329 762 735 500S973 -3 1293 26" stroke="url(#ice)" stroke-width="120" opacity=".55" filter="url(#blur)"/>
+  <use href="#edge" stroke="white" stroke-width="26" filter="url(#blur)" opacity=".64"/>
+  <use href="#edge" stroke="white" stroke-width="2" opacity=".83"/>
+  <use href="#edge" y="8" stroke="#fff" stroke-width=".7" opacity=".74"/>
+  <use href="#edge" y="74" stroke="url(#ice)" stroke-width="3"/>
+  <use href="#edge" y="89" stroke="#fff" stroke-width="1" opacity=".45"/>
+  <path d="M-40 282C300 273 422 791 874 478S1060 154 1268 208" stroke="url(#ice)" stroke-width="32" filter="url(#blur)"/>
+</svg>

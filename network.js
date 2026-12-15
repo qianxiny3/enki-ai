@@ -9,11 +9,17 @@
   const palette={
     '国家':['#279cf9','#2172d5','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'],
     '客户':['#616dff','#4142e1','<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/>'],
-    '询盘':['#06bccf','#0288af','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'],
+    '历史询盘':['#06bccf','#0288af','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'],
     '订单':['#2a74ff','#093cd9','<path d="M7 3h10l3 3v14H4V3zM8 9h8M8 13h8M8 17h4"/>'],
-    '产品':['#29b4fe','#1057ec','<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>'],
-    '型号':['#946cff','#5943d7','<path d="M3 4h9l10 9-9 9-10-10z"/><circle cx="8" cy="9" r="1.5"/>'],
-    '材质':['#10b6a8','#02868b','<path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>']
+    '商品':['#29b4fe','#1057ec','<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>'],
+    '厂家':['#8763ef','#5035bf','<path d="M3 21V4h4l1 8 6-5v5l7-5v14zM8 17h1m5 0h2"/>'],
+    '采购要求':['#f7924c','#b1510d','<rect x="5" y="4" width="15" height="17" rx="3"/><path d="M10 3h5M9 13l2 2 5-5"/>'],
+    '报价':['#eea43c','#bb6403','<path d="M3 4h9l10 9-9 9-10-10z"/><circle cx="8" cy="9" r="1.5"/>'],
+    '履约与发运':['#5196dd','#164283','<path d="M3 17V5h11v12H9m5-9h4l4 5v4h-2m-6 0h2"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'],
+    '客户经理':['#e67fae','#9d3088','<circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0M10 15l2 4 2-4"/>'],
+    '商品图片':['#38bbed','#025bb6','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.7"/><path d="m5 19 9-9 7 7"/>'],
+    '证书':['#1dc29d','#087763','<circle cx="12" cy="9" r="6"/><path d="m8 14-1 8 5-3 5 3-1-8M10 9l1.5 1.5 3-3"/>'],
+    '商品属性':['#10b6a8','#02868b','<path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>']
   };
   const byId=new Map(nodes.map(n=>[n.id,n]));
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -79,7 +85,8 @@
     major=new Set(ids);
     const seq=ids.map(id=>byId.get(id));
     activeLinks=edges.filter(e=>focus?(e.from===focus||e.to===focus):
-      !category&&major.has(e.from)&&ids.indexOf(e.to)===ids.indexOf(e.from)+1);
+      !category&&major.has(e.from)&&major.has(e.to)&&routes[route].links.some(([a,b])=>
+        (ids[a]===e.from&&ids[b]===e.to)||(ids[b]===e.from&&ids[a]===e.to)));
     [...choices.children].forEach((b,i)=>b.setAttribute('aria-pressed',!focus&&!category&&i===route));
     [...legend.children].forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(palette)[i]===category));
     for(const n of nodes){
@@ -98,6 +105,14 @@
     const current=routes[i];ids=[...current.ids];
     answer.innerHTML='<h3>'+current.question+'</h3><p>'+current.answer+'</p><span class="sub">查询依据</span>';
     list(ids.map(id=>byId.get(id)));
+    if(current.demo!==undefined){
+      const go=btn(current.demo?'查看自动接待 →':'查看自动上品 →',()=>{
+        if(dialog.open)dialog.close();
+        document.dispatchEvent(new CustomEvent('enki:desk',{detail:i}));
+      });
+      go.className='see-desk';
+      answer.append(go);
+    }
     change();
   }
   function showCategory(type){
@@ -108,10 +123,20 @@
   }
   function showNode(id){
     const n=byId.get(id);if(!n)return;
-    category='';focus=id;ids=[id,...new Set(n.neighbors.map(obj=>obj.other.id))];
+    category='';focus=id;
+    // Keep the map legible on small screens. Every direct record stays in the side panel.
+    const related=[...new Set(n.neighbors.map(obj=>obj.other.id))];
+    const featured=routes[route].ids;
+    related.sort((a,b)=>Number(featured.includes(b))-Number(featured.includes(a)));
+    ids=[id,...related.slice(0,6)];
     answer.innerHTML='<span class="sub"><strong>'+n.type+'</strong></span><h3>'+n.label+'</h3><p>'+n.description+'</p>'+
       n.facts.map(([k,v])=>'<dl><dt>'+k+'</dt><dd>'+v+'</dd></dl>').join('')+
       '<p class="link-title">直接关联</p>';
+    if(n.image){
+      const img=new Image();
+      img.src=n.image;img.alt=n.label;img.className='detail-photo';
+      answer.querySelector('p').after(img);
+    }
     const links=document.createElement('div');links.className='link-list';
     for(const rel of n.neighbors){
       const b=btn('',()=>showNode(rel.other.id));
@@ -127,34 +152,38 @@
   function layout(){
     if(!w||!h)return;
     const slim=w<486,tall=w/h<1.14;
-    const trace=tall?[[.22,.115],[.71,.125],[.76,.365],[.29,.366],[.21,.605],[.69,.605],[.64,.856]]:
+    const trace=route===0?(tall
+      ? [[.20,.10],[.50,.29],[.80,.10],[.25,.49],[.68,.55],[.28,.79],[.76,.79]]
+      : [[.12,.20],[.28,.46],[.135,.76],[.485,.32],[.67,.57],[.855,.23],[.86,.762]])
+      : tall?[[.22,.115],[.71,.125],[.76,.365],[.29,.366],[.21,.605],[.69,.605],[.64,.856]]:
       [[.105,.32],[.27,.159],[.303,.541],[.5,.409],[.577,.766],[.763,.537],[.867,.199]];
     const targets=ids.map(id=>byId.get(id));
-    let order=[...targets];
+    const order=[...targets];
     if(focus||category){
-      const main=!!focus, count=targets.length;
-      const central=main&&count<9;
-      if(central){
+      const count=targets.length;
+      if(focus){
         const circle=targets.slice(1);
         circle.forEach((n,k)=>{
-          const a=Math.PI*2*k/Math.max(circle.length,2)+Math.PI*.05-(circle.length<3?0:Math.PI/2);
-          n.tx=w*(.5+.36*Math.cos(a));n.ty=h*(.445+.323*Math.sin(a));
+          const a=Math.PI*2*k/Math.max(circle.length,2)-(circle.length<3?0:Math.PI/2);
+          n.tx=w*(.5+.384*Math.cos(a));n.ty=h*(.443+.336*Math.sin(a));
         });
         targets[0].tx=w*.5;targets[0].ty=h*.45;
       }else{
-        const cols=slim?Math.min(count,w<365&&count<=6?2:3):count>9?4:3;
+        const cols=Math.min(count,slim?(count>8?3:2):count>9&&w>570?4:3);
         const rows=Math.ceil(count/cols);
-        if(main){order.splice(0,1);order.splice(Math.floor(count*.5),0,targets[0])}
         order.forEach((n,i)=>{
           const row=Math.floor(i/cols),inRow=Math.min(cols,count-row*cols);
           n.tx=w*(.5+((i%cols)-(inRow-1)*.5)*(.94/cols));
-          n.ty=h*(.43+((row+.5)/rows-.5)*.87);
+          n.ty=rows===1?h*.44:38+row*(h-144)/(rows-1);
         });
       }
     } else targets.forEach((n,i)=>{n.tx=w*trace[i][0];n.ty=h*trace[i][1]});
     const outer=nodes.filter(n=>!n.major);
+    const maxLabel=category ? (slim&&targets.length>8?w*.30:w*.45) :
+      focus&&targets.length>4?w*.296:w*.455;
+    area.style.setProperty('--label-limit',Math.floor(maxLabel)+'px');
     for(const n of targets) {
-      const pad=Math.min(w*.24,Math.max(42,n.label.length*4.6+14));
+      const pad=Math.min(maxLabel/2+4,Math.max(42,n.halfWidth||n.label.length*4.6+14));
       n.tx=clamp(n.tx,pad,w-pad);n.ty=clamp(n.ty,34,h-(h<391?62:66));
       if(n.tx<153&&n.ty>h-98)n.ty=h-105;
     }
@@ -169,13 +198,16 @@
           if(m===n)continue;
           const dx=n.tx-m.tx,dy=n.ty-m.ty-(m.major?12:0);
           const len=Math.max(.01,Math.hypot(dx,dy));
-          const r=m.major?(slim?49:65):Math.min(56,Math.sqrt(w*h/nodes.length)*.58);
+          const r=m.major?(slim?46:63):Math.min(56,Math.sqrt(w*h/nodes.length)*.58);
           if(len<r){n.tx+=dx/len*(r-len)*.44;n.ty+=dy/len*(r-len)*.44}
         }
         n.tx=clamp(n.tx,18,w-18);n.ty=clamp(n.ty,11,h-43);
       }
     }
-    for(const n of nodes)if(!n.x||reduce.matches){n.x=n.tx;n.y=n.ty}
+    for(const n of nodes){
+      n.labelPad=maxLabel/2+4;
+      if(!n.x||reduce.matches){n.x=n.tx;n.y=n.ty}
+    }
     request();
   }
   function resize(){
@@ -183,6 +215,7 @@
     if(!box.width||!box.height)return;
     w=box.width;h=box.height;dpr=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    area.style.removeProperty('--label-limit');
     for(const n of nodes)n.halfWidth=n.b.lastElementChild.offsetWidth/2+4;
     pins.clear();panX=panY=0;zoom=1;
     layout();
@@ -210,7 +243,7 @@
     const el=n.b;
     el.style.transform='translate3d('+n.sx.toFixed(2)+'px,'+n.sy.toFixed(2)+'px,0) translate(-50%,-50%)';
     if(n===over||n.major){
-      const pad=n.halfWidth||Math.max(40,n.label.length*4.7+12);
+      const pad=n===over?n.halfWidth:Math.min(n.halfWidth||46,n.labelPad);
       el.lastElementChild.style.left='calc(50% + '+(clamp(n.sx,pad,w-pad)-n.sx)+'px)';
     }
   }
@@ -230,6 +263,7 @@
     ctx.font='13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
     ctx.textAlign='center';ctx.textBaseline='middle';
     const width=ctx.measureText(e.rel).width+14;
+    if(nodes.some(n=>n.major&&Math.abs(n.sx-tx)<n.halfWidth+width*.5&&Math.abs(n.sy+40-ty)<23))return;
     ctx.beginPath();ctx.fillStyle='rgba(244,250,255,.95)';
     ctx.roundRect(tx-width*.5,ty-11,width,22,11);ctx.fill();ctx.fillStyle='#365ba1';ctx.fillText(e.rel,tx,ty);
   }
@@ -245,7 +279,7 @@
     energy+=((pointer&&!drag?1:0)-energy)*(1-Math.exp(-dt*6.2));
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     for(const n of nodes)project(n);
-    ctx.lineWidth=1;ctx.strokeStyle='rgba(77,145,232,.205)';ctx.beginPath();
+    ctx.lineWidth=1;ctx.strokeStyle='rgba(77,145,232,.145)';ctx.beginPath();
     for(const e of edges)if(!activeLinks.includes(e))line(e);ctx.stroke();
     for(const e of edges)if(activeLinks.includes(e)||over===e.a||over===e.b||(category&&(e.a.type===category||e.b.type===category))){
       ctx.lineWidth=activeLinks.includes(e)?2.1:1.34;
@@ -323,7 +357,7 @@
   function display(){
     const q=search.value.toLowerCase().trim();
     const rank=n=>n.label.toLowerCase()===q?0:n.label.toLowerCase().includes(q)?1:n.type===q?2:3;
-    matches=nodes.filter(n=>[n.label,n.type,n.id,...n.facts.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b));
+    matches=nodes.filter(n=>[n.label,n.type,n.id,n.description,...n.facts.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b));
     if(!q)matches=ids.map(id=>byId.get(id));
     results.replaceChildren();sel=-1;
     matches.forEach((n,i)=>{
@@ -347,5 +381,12 @@
     results.children[sel].scrollIntoView({block:'nearest',behavior:'instant'});
   });
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.node-search'))hide()});
+  document.addEventListener('enki:trace',({detail})=>{
+    if(!routes[detail])return;
+    search.value='';hide();showRoute(detail);
+    const target=matchMedia('(max-width:860px)').matches?select('.readout'):atlas;
+    target.scrollIntoView({block:'center'});
+    choices.children[detail].focus({preventScroll:true});
+  });
   showRoute(0);resize();
 })();
