@@ -13,11 +13,12 @@
   const file = svg('M5 2h10l5 5v15H5zM14 3v5h5M9 12h7M9 16h5');
   const workflows = [
     {
-      title:'从商品链接到自动上架',
+      title:'从采集到上架',
       steps:[
-        ['抓取商品信息','抓取型号、材质和旋转结构，结合平台搜索词生成英文标题。',4800],
-        ['补上买家下单前想看的细节','按同款成交记录和买家常问的问题，补上收拢图、木纹和转轴特写。',7800],
-        ['匹配证书，自动上架','按型号、材质和厂家匹配木材来源证书，连同图文按平台规则发布。',5500]
+        ['原图转白底主图','识别茶几轮廓，去掉仓库杂物，保留木纹和阴影，再加上店铺标志。',6600],
+        ['生成商品图集','把茶几放进客厅，标出尺寸。根据买家常问的问题，补齐收拢效果、木纹和转轴特写。',10500],
+        ['优化英文标题','删去重复和空泛的词，把核心品类放在前面，再写清材质、结构和使用场景。',8300],
+        ['匹配证书并上架','按型号和材质关联木材来源证书。把整套图片和优化后的标题填入平台，按授权规则发布。',5200]
       ]
     },
     {
@@ -45,38 +46,217 @@
     cases.append(button);
   });
 
-  let mode = -1, step = 0, photo = -1, elapsed = 0;
+  let mode = -1, step = 0, elapsed = 0;
   let paused = reduced.matches, visible = false, last = 0, frame = 0;
-  function showPhoto(i) {
-    if (photo === i) return;
-    photo = i;
-    view.querySelectorAll('.photo-strip button').forEach((b,j) => b.setAttribute('aria-pressed',j===i));
-    view.querySelectorAll('.product-shot img').forEach((img,j) => img.hidden = j!==i);
-    get('.photo-index').textContent = gallery[i].label+'   '+(i+1)+' / '+gallery.length;
-  }
+  const catalog = [
+    {id:'white',label:'白底主图',image:'./assets/desk-white.jpg'},
+    {id:'lounge',label:'客厅场景',image:'./assets/desk-lounge.jpg'},
+    {id:'drawing',label:'尺寸标注',image:'./assets/desk-drawing.jpg'},
+    ...gallery.filter(item=>item.id!=='open')
+  ];
+  const brand = '<span class="store-mark"><img src="./assets/brand.png" alt="">ENKI AI</span>';
+  const phrases = [
+    ['核心品类','Rotating Coffee Table'],
+    ['材质','with Two Round Ash Wood Tops'],
+    ['结构','and a Fluted Pedestal Base'],
+    ['使用场景','for Modern Living Rooms and Hotel Lounges']
+  ];
+  const core = phrases[0][1].split(' ');
+  const sourceTitle = `<s>Popular Home Deco</s> Modern Minimalist Ash Wooden <b>${phrases[0][1]}</b> Living Room <s>Center Table Sofa Matching Eco-Friendly</s>`;
+  const title = phrases.map(([,text])=>text).join(' ');
+  const axes = `<svg class="table-axes" aria-label="上层桌面直径、桌高和展开宽度" viewBox="0 0 1248 832">
+    <g class="ruler">
+      <path d="M236 265V115M797 265V115M236 143H797"/><path d="m253 135-17 8 17 8m527-16 17 8-17 8"/>
+      <text x="517" y="110">上层桌面直径</text>
+    </g>
+    <g class="ruler">
+      <path d="M206 226H90M407 615H90M122 226V615"/><path d="m114 243 8-17 8 17m-16 355 8 17 8-17"/>
+      <text x="65" y="420" transform="rotate(-90 65 420)">桌高</text>
+    </g>
+    <g class="ruler">
+      <path d="M236 386V735M1002 458V735M236 709H1002"/><path d="m253 701-17 8 17 8m732-16 17 8-17 8"/>
+      <text x="619" y="778">展开宽度</text>
+    </g>
+  </svg>`;
+  const clockIcon = svg('M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9m9-5v5l3 2');
+  const sparkle = svg('m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6');
+  const compare = svg('M8 8l-4 4 4 4m8-8 4 4-4 4M12 5v14');
+  const thumb = item=>`<button type="button" aria-label="${item.label}"><img src="${item.image}" alt=""><span>${item.label}</span></button>`;
+  const flash = el=>{
+    if (!reduced.matches) el.animate([{opacity:.18,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+      {duration:380,easing:'cubic-bezier(.2,.75,.25,1)'});
+  };
+  let frames, slider, split, bars, wording, typed, chips, counter, lastWord, activePhoto;
   function listing() {
     view.innerHTML = `
-      <div class="listing-head"><strong>${table.label}</strong><span>${sku}</span></div>
-      <div class="product-gallery">
-        <div class="product-shot">
-          ${gallery.map(item=>`<img src="${item.image}" alt="${item.label}" hidden>`).join('')}
-          <span class="photo-index"></span>
-          <div class="capture" aria-hidden="true"></div>
-          <div class="certificate">${file}<div><b>${node('cert').label}</b><small>${sku} · 白蜡木</small></div></div>
+      <div class="listing-frame compare-frame">
+        <div class="split-screen">
+          <img class="after-photo" src="${catalog[0].image}" alt="白底主图">
+          ${brand}
+          <img class="before-photo" src="./assets/desk-source.jpg" alt="仓库里的茶几">
+          <span class="before-label">采集原图</span><span class="after-label">${sparkle} 白底主图</span>
+          <div class="split-edge" aria-hidden="true"><span>${compare}</span></div>
+          <input class="compare-slider" type="range" min="0" max="100" step="1" value="50" aria-label="拖动对比原图和白底主图">
         </div>
-        <div class="photo-strip" role="group" aria-label="查看商品细节">
-          ${gallery.map(item=>`<button type="button" aria-label="${item.label}"><img src="${item.image}" alt=""></button>`).join('')}
+        <div class="compare-footer"><b>${table.label}</b><small>${sku}</small><span>${compare}拖动对比</span></div>
+      </div>
+      <div class="listing-frame lookbook" hidden>
+        <div class="product-shot">
+          ${catalog.slice(1).map(item=>`<div class="catalog-shot shot-${item.id}" hidden>
+              <img src="${item.image}" alt="${item.label}">${item.id==='drawing'?axes:''}
+            </div>`).join('')}
+          <span class="photo-index"></span>
+        </div>
+        <div class="photo-strip" role="group" aria-label="查看商品图">${catalog.slice(1).map(thumb).join('')}</div>
+      </div>
+      <div class="listing-frame rewrite" hidden>
+        <div class="raw-wording">
+          <div class="wording-label">${clockIcon} 原标题</div>
+          <p lang="en">${sourceTitle}</p>
+        </div>
+        <div class="new-wording">
+          <div class="wording-label">${sparkle} 优化后标题<span class="length"><b></b> / 128</span></div>
+          <p lang="en" aria-label="${title}">${phrases.map(([,phrase],i)=>`<span class="keyword group-${i}" aria-hidden="true">${phrase.split(' ').map(word=>`<span>${word}</span>`).join(' ')}</span>`).join(' ')}</p>
+          <div class="title-key" role="group" aria-label="突出显示标题中的关键词">
+            ${phrases.map(([name],i)=>`<button class="group-${i}" type="button" aria-pressed="false">${name}</button>`).join('')}
+          </div>
         </div>
       </div>
-      <div class="product-title"><span>商品标题</span><strong lang="en">Two-Tier Rotating Coffee Table in Ash Wood</strong></div>`;
+      <div class="listing-frame assembled" hidden>
+        <div class="ready-head"><b>${table.label}</b><small>${sku}</small></div>
+        <div class="ready-grid">
+          <div class="ready-main"><img src="${catalog[0].image}" alt="白底主图">${brand}</div>
+          <div class="ready-strip" role="group" aria-label="上架图集">${catalog.map(thumb).join('')}</div>
+        </div>
+        <b class="ready-name" lang="en">${title}</b>
+        <div class="ready-meta"><span>${file}${node('cert').label}</span><span>${check}图文已匹配</span></div>
+      </div>`;
+    frames = [...view.querySelectorAll('.listing-frame')];
+    slider = get('.compare-slider');
+    split = get('.split-screen');
+    bars = [...view.querySelectorAll('.ruler')];
+    wording = get('.rewrite');
+    counter = get('.length b');
+    typed = [...view.querySelectorAll('.keyword span')];
+    chips = [...view.querySelectorAll('.title-key button')];
+    slider.onpointerdown = ()=>setPaused(true);
+    slider.oninput = () => {
+      setPaused(true);
+      // Keep playback at the chosen boundary when the visitor resumes.
+      const percent=Number(slider.value);
+      let left=0,right=.92;
+      for(let i=0;i<14;i++){
+        const mid=(left+right)/2;
+        if(sweep(mid)>percent) left=mid; else right=mid;
+      }
+      elapsed=right*workflows[0].steps[0][2];
+      progress();
+    };
+    slider.onkeydown = e=>{
+      if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) setPaused(true);
+    };
     view.querySelectorAll('.photo-strip button').forEach((b,i) => {
       b.onclick = () => {
         setPaused(true);
-        select(0,1);
-        elapsed = workflows[0].steps[1][2] * i / gallery.length;
+        elapsed = workflows[0].steps[1][2]*(i+.78)/(catalog.length-1);
         progress();
       };
     });
+    chips.forEach((b,i)=>b.onclick=()=>{
+      setPaused(true);
+      elapsed = workflows[0].steps[2][2]*.83;
+      progress();
+      highlight(b.getAttribute('aria-pressed')==='true'?-1:i);
+    });
+    view.querySelectorAll('.ready-strip button').forEach((b,i)=>b.onclick=()=>{
+      setPaused(true);
+      finalPhoto(i);
+    });
+  }
+  function sweep(ratio) {
+    return 100-49*ease(ratio,.07,.40)-51*ease(ratio,.55,.92);
+  }
+  function showSplit(percent) {
+    split.style.setProperty('--boundary',percent+'%');
+    split.style.setProperty('--edge-alpha',Math.min(1,percent/3,(100-percent)/3));
+    split.style.setProperty('--show-before',Math.min(1,Math.max(0,(percent-19)/10)));
+    split.style.setProperty('--show-after',Math.min(1,Math.max(0,(81-percent)/10)));
+    slider.value = String(Math.round(percent));
+    slider.setAttribute('aria-valuetext',Math.round(100-percent)+'% 白底主图');
+  }
+  function finalPhoto(i) {
+    const item = catalog[i];
+    const img = get('.ready-main img');
+    img.src = item.image;
+    img.alt = item.label;
+    get('.ready-main .store-mark').hidden = i!==0;
+    const ruler = get('.ready-main .table-axes');
+    if(ruler)ruler.remove();
+    if(item.id==='drawing')get('.ready-main').insertAdjacentHTML('beforeend',axes);
+    view.querySelectorAll('.ready-strip button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    flash(img);
+  }
+  function highlight(i) {
+    wording.classList.toggle('highlighting',i>=0);
+    chips.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',i===j);
+      get('.keyword.group-'+j).classList.toggle('spot',i===j);
+    });
+  }
+  function startStage() {
+    frames.forEach((frame,i)=>frame.hidden=i!==step);
+    activePhoto = -1;
+    lastWord = -1;
+    if (step===2) highlight(-1);
+    if (step===3) finalPhoto(0);
+    if (paused) elapsed = workflows[0].steps[step][2]*[.46,.1,.83,.65][step];
+    flash(frames[step]);
+  }
+  const ramp = (x,a,b) => Math.max(0,Math.min(1,(x-a)/(b-a)));
+  function ease(x,a,b) {
+    const t = ramp(x,a,b);
+    return t*t*(3-2*t);
+  }
+  function drawListing(ratio) {
+    if (step===0) {
+      showSplit(sweep(ratio));
+    } else if(step===1) {
+      const pos = ratio*(catalog.length-1);
+      const i = Math.min(catalog.length-2,Math.floor(pos));
+      if(i!==activePhoto) {
+        activePhoto=i;
+        view.querySelectorAll('.photo-strip button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+        view.querySelectorAll('.catalog-shot').forEach((el,j)=>{
+          el.hidden=i!==j;
+          if(i===j)flash(el);
+        });
+        get('.photo-index').textContent = catalog[i+1].label;
+        get('.photo-index').hidden = i===1;
+      }
+      if(i===1)bars.forEach((bar,k)=>{
+        const reveal=ease(pos-1,k*.16,k*.16+.22);
+        bar.style.opacity=reveal;
+        bar.style.transform='scale('+(.87+.13*reveal)+')';
+      });
+    } else if(step===2) {
+      wording.style.setProperty('--strike',ramp(ratio,.055,.2)*100+'%');
+      wording.style.setProperty('--shimmer',(1-ramp(ratio,0,.27))*100+'%');
+      wording.style.setProperty('--skeleton',1-ramp(ratio,.16,.24));
+      const glide=reduced.matches?0:1-ease(ratio,.168,.30);
+      wording.style.setProperty('--travel',glide*24+'%');
+      wording.style.setProperty('--picked',ease(ratio,.06,.155)-ease(ratio,.235,.34));
+      const count = ratio<.168?0:core.length + Math.ceil((typed.length-core.length)*ramp(ratio,.315,.73));
+      if (count===lastWord)return;
+      lastWord = count;
+      let total=0;
+      typed.forEach((word,i)=>{
+        word.classList.toggle('inked',i<count);
+        word.classList.toggle('cursor',i===count-1&&count<typed.length);
+        if(i<count)total+=word.textContent.length+(i?1:0);
+      });
+      chips.forEach((chip,i)=>chip.classList.toggle('written',get('.keyword.group-'+i+' span').classList.contains('inked')));
+      counter.textContent=total;
+    }
   }
   function reception() {
     view.innerHTML = `
@@ -126,11 +306,9 @@
           <i aria-hidden="true"></i>
         </button>`).join('');
       [...steps.children].forEach((button,i) => button.onclick = () => select(mode,i));
-      photo = -1;
-      if (mode===0) listing(); else reception();
-      if (!reduced.matches) view.animate([{opacity:.28,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400});
+      if (mode===0) listing(); else { reception(); flash(view); }
     }
-    if (mode===1) response();
+    if (mode===1) response(); else startStage();
     get('.desk-title span').textContent = '0'+(step+1)+' / 0'+current.steps.length;
     [...steps.children].forEach((button,i) => {
       button.setAttribute('aria-pressed',i===step);
@@ -142,7 +320,7 @@
   function progress() {
     const ratio = elapsed / workflows[mode].steps[step][2];
     steps.children[step].style.setProperty('--played',String(ratio));
-    if (mode===0) showPhoto(step===1?Math.min(gallery.length-1,Math.floor(ratio*gallery.length)):0);
+    if (mode===0) drawListing(ratio);
   }
   function tick(now) {
     if (last) elapsed += Math.min(now-last,150);
@@ -163,6 +341,7 @@
   }
   function setPaused(value) {
     paused = value;
+    if (!paused && mode===0 && step===2) highlight(-1);
     play.classList.toggle('stopped',paused);
     play.title = paused?'继续播放':'暂停播放';
     play.setAttribute('aria-label',play.title);
@@ -182,6 +361,7 @@
     visible = entry.isIntersecting && entry.intersectionRatio>=.2;
     sync();
   },{threshold:[0,.2]}).observe(desk);
-  select(0,0);
+  const chapter = new URLSearchParams(location.search).get('listing');
+  select(0,chapter==='title'?2:0);
   setPaused(paused);
 })();
